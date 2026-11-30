@@ -7,6 +7,7 @@
 package org.polyfrost.crashpatch.mixin;
 
 import net.minecraft.CrashReport;
+import org.polyfrost.crashpatch.client.HotwireCompat;
 import org.polyfrost.crashpatch.client.crashes.LogScanner;
 import org.polyfrost.crashpatch.identifier.ModIdentifier;
 import org.polyfrost.crashpatch.hooks.CrashReportHook;
@@ -33,6 +34,7 @@ public class Mixin_IdentifySuspiciousMod implements CrashReportHook {
     private void afterPopulateEnvironment(CallbackInfo ci) {
         ModMetadata suspiciousMod = ModIdentifier.INSTANCE.identifyFromStacktrace((CrashReport) (Object) this, this.exception);
         crashpatch$suspectedMod = (suspiciousMod == null ? "Unknown" : suspiciousMod.getName());
+        HotwireCompat.noteReport((CrashReport) (Object) this);
     }
 
     @Inject(

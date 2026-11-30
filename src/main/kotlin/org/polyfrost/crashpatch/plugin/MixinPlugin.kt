@@ -1,6 +1,7 @@
 package org.polyfrost.crashpatch.plugin
 
 import com.bawnorton.mixinsquared.MixinSquaredBootstrap
+import com.bawnorton.mixinsquared.adjuster.MixinAnnotationAdjusterRegistrar
 import com.llamalad7.mixinextras.MixinExtrasBootstrap
 import org.polyfrost.crashpatch.client.crashes.LogScanner
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin
@@ -21,6 +22,8 @@ class MixinPlugin : IMixinConfigPlugin {
         //? if <26.1 {
         /*result.add("Mixin_RelayWorkerThreadCrash")
         *///? }
+        //? if >=26.3
+        result.add("Mixin_CatchFrameOutsideHotwire")
         result.add("Mixin_CrashPatchInitUI")
         result.add("Mixin_CrashInitGui")
         result.add("Mixin_ModLoaders_Debug")
@@ -39,6 +42,8 @@ class MixinPlugin : IMixinConfigPlugin {
         LogScanner.install()
         MixinExtrasBootstrap.init()
         MixinSquaredBootstrap.init()
+        //? if >=26.3
+        MixinAnnotationAdjusterRegistrar.register(NecRecoverTickRemover)
     }
 
     override fun acceptTargets(myTargets: MutableSet<String>, otherTargets: MutableSet<String>) {

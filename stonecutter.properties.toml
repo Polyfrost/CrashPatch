@@ -10,6 +10,7 @@ deps.mixinsquared = "0.3.4"
 deps.mclo = "6.2.1"
 deps.datafixerupper = "4.0.26"
 deps.errorprone = "2.51.0"
+deps.hotwire = "0.9.6.3-beta+mc1.21.1-1.21.11"
 
 loomx.loom_version = "1.19-SNAPSHOT"
 

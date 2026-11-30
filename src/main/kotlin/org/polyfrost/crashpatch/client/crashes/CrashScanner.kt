@@ -53,8 +53,10 @@ object CrashScanner {
     @JvmOverloads
     fun scan(text: String, isServerCrash: Boolean = false, extra: Map<String, List<String>> = emptyMap()): CrashScan? {
         return try {
-            val data = data ?: return null
-            val responses = compileResponses(data, text + extra.values.flatten().joinToString("\n", "\n"), isServerCrash)
+            val data = data
+            if (data == null && extra.isEmpty()) return null
+            val responses = data?.let { compileResponses(it, text + extra.values.flatten().joinToString("\n", "\n"), isServerCrash) }
+                ?: mutableMapOf()
             val lines = text.split("\\R".toRegex())
             val key = if (isServerCrash) "Disconnect reason" else "Crash log"
 
@@ -70,7 +72,7 @@ object CrashScanner {
                     }
 
                     replaced
-                }, true)
+                }, map.key == key)
             }.toMutableList())
         } catch (t: Throwable) {
             t.printStackTrace()

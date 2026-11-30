@@ -37,6 +37,7 @@ object CrashPatchClient {
 
     fun initialize() {
         CrashPatchConfig.preload()
+        HotwireCompat.install()
 
         ClientCommandRegistrationCallback.EVENT.register { dispatcher, _ ->
             dispatcher.register(

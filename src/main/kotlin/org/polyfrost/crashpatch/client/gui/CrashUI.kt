@@ -17,9 +17,11 @@ import net.minecraft.CrashReport
 import net.minecraft.ReportType
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.resources.language.I18n
+import org.polyfrost.crashpatch.client.HotwireCompat
 import org.polyfrost.crashpatch.client.LogUploader
 import org.polyfrost.crashpatch.client.crashes.CrashScan
 import org.polyfrost.crashpatch.client.crashes.CrashScanner
+import org.polyfrost.crashpatch.client.crashes.HotwireDetails
 import org.polyfrost.crashpatch.client.crashes.LogScanner
 import org.polyfrost.crashpatch.hooks.CrashReportHook
 import org.polyfrost.oneconfig.api.notifications.v1.NotificationType
@@ -56,11 +58,12 @@ class CrashUI @JvmOverloads constructor(
     private val file: File?,
     private val susThing: String,
     private val type: GuiType = GuiType.NORMAL,
-    val throwable: Throwable? = null
+    val throwable: Throwable? = null,
+    private val hotwireTurnedOff: List<String> = emptyList(),
 ) : OneConfigComposeScreen(previous = null) {
 
     @JvmOverloads
-    constructor(report: CrashReport, type: GuiType = GuiType.NORMAL) : this(
+    constructor(report: CrashReport, type: GuiType = GuiType.NORMAL, hotwireTurnedOff: List<String> = emptyList()) : this(
         //? if > 1.8.9 {
         report.getFriendlyReport(ReportType.CRASH),
         report.saveFile?.toFile(),
@@ -70,7 +73,8 @@ class CrashUI @JvmOverloads constructor(
         *///?}
         LogScanner.refineSuspect((report as CrashReportHook).suspectedMod),
         type,
-        report.exception
+        report.exception,
+        hotwireTurnedOff,
     )
 
     companion object {
@@ -90,9 +94,22 @@ class CrashUI @JvmOverloads constructor(
         }
     }
 
+    private val hotwireLines: List<String> by lazy {
+        val turnedOff = if (hotwireTurnedOff.isEmpty()) emptyList()
+        else listOf(translate("crashpatch.hotwire.turned_off").format(hotwireTurnedOff.joinToString(", ")))
+        turnedOff + HotwireDetails.lines(scanText)
+    }
+
+    private val suspect: String by lazy {
+        if (HotwireDetails.isHotwires(hotwireLines)) "Hotwire" else susThing
+    }
+
     private val crashScan: CrashScan? by lazy {
         val suppressed = LogScanner.reportLines()
-        val extra = if (suppressed.isEmpty()) emptyMap() else mapOf(translate("crashpatch.solution.suppressed") to suppressed)
+        val extra = buildMap {
+            if (suppressed.isNotEmpty()) put(translate("crashpatch.solution.suppressed"), suppressed)
+            if (hotwireLines.isNotEmpty()) put(translate("crashpatch.solution.hotwire"), hotwireLines)
+        }
 
         CrashScanner.scan(scanText, type == GuiType.DISCONNECT, extra)
             ?.takeIf { it.solutions.isNotEmpty() }
@@ -117,6 +134,7 @@ class CrashUI @JvmOverloads constructor(
         leaveWorldCrash = false
         currentInstance = null
         currentUI = null
+        HotwireCompat.showWaiting()
     }
 
     @Composable
@@ -168,7 +186,7 @@ class CrashUI @JvmOverloads constructor(
                 )
                 Spacer(Modifier.height(spacing.m))
                 Text(
-                    text = susThing,
+                    text = suspect,
                     color = OneConfigTheme.accent.legibleOn(current.pageSurface),
                     style = typography.title,
                 )

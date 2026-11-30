@@ -90,6 +90,8 @@ repositories {
     strictMaven("https://api.modrinth.com/maven", "Modrinth", "maven.modrinth")
 }
 
+val hotwire: Configuration by configurations.creating { isTransitive = false }
+
 dependencies {
     minecraft("com.mojang:minecraft:$mcDependencyVersion")
     val datafixerupper = "com.mojang:datafixerupper:${sc.properties.get<String>("deps.datafixerupper")}"
@@ -109,6 +111,10 @@ dependencies {
         val necversion: String = sc.properties["deps.nec"]
         modImplementation("net.fabricmc.fabric-api:fabric-api:$fapiversion")
         modImplementation("maven.modrinth:notenoughcrashes:$necversion-fabric")
+        hotwire("maven.modrinth:irenehotwire:${sc.properties.get<String>("deps.hotwire")}")
+        compileOnly(files(provider {
+            zipTree(hotwire.singleFile).matching { include("META-INF/jars/hotwire-core.jar") }.singleFile
+        }))
     }
 
     val mixinsquared = sc.properties.get<String>("deps.mixinsquared")

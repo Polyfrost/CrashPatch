@@ -22,6 +22,8 @@
   "crashpatch.upload": "Upload",
 
   "crashpatch.solution.suppressed": "Errors before the crash",
+  "crashpatch.solution.hotwire": "Hotwire",
+  "crashpatch.hotwire.turned_off": "Hotwire's Anti-Crash caught this crash and turned off %s to keep the game going.",
 
   "crashpatch.status.copied": "Copied text to clipboard.",
   "crashpatch.status.uploaded": "Link copied to clipboard and opened in browser.",
