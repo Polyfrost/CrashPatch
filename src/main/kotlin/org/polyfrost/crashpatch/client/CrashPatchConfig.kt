@@ -41,7 +41,8 @@ object CrashPatchConfig : Config("crashpatch.json", "/assets/crashpatch/crashpat
     var ignored: Boolean = false
 
     @Slider(
-        title = "World Leave Limit",
+        title = "Crashes Before Leaving World",
+        description = "After this many crashes, CrashPatch takes you out of the world.",
         min = 1f,
         max = 20f,
         step = 1F,
@@ -50,7 +51,8 @@ object CrashPatchConfig : Config("crashpatch.json", "/assets/crashpatch/crashpat
     var leaveLimit = 3
 
     @Slider(
-        title = "Crash Limit",
+        title = "Crashes Before Closing Game",
+        description = "After this many crashes, CrashPatch closes the game.",
         min = 1f,
         max = 20f,
         step = 1F,
@@ -59,8 +61,8 @@ object CrashPatchConfig : Config("crashpatch.json", "/assets/crashpatch/crashpat
     var crashLimit = 5
 
     @Dropdown(
-        title = "Log uploader",
-        description = "The method used to upload the crash log.",
+        title = "Crash Log Site",
+        description = "The website your crash log is uploaded to.",
         subcategory = "Logs"
     )
     var crashLogUploadMethod = UploadMethod.HASTEBIN
