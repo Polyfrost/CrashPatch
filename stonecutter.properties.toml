@@ -29,30 +29,6 @@ mod.mc_releases = ["1.21.1"]
 deps.fabric_api = "0.116.15+1.21.1"
 deps.nec = "4.4.9+1.21.1"
 
-["1.21.4"]
-mod.mc_compat = "1.21.4"
-mod.mc_releases = ["1.21.4"]
-deps.fabric_api = "0.119.4+1.21.4"
-deps.nec = "4.4.8+1.21.4"
-
-["1.21.5"]
-mod.mc_compat = "1.21.5"
-mod.mc_releases = ["1.21.5"]
-deps.fabric_api = "0.128.2+1.21.5"
-deps.nec = "4.4.9+1.21.5"
-
-["1.21.8"]
-mod.mc_compat = ">=1.21.7 <=1.21.8"
-mod.mc_releases = ["1.21.8"]
-deps.fabric_api = "0.136.1+1.21.8"
-deps.nec = "4.4.9+1.21.8"
-
-["1.21.10"]
-mod.mc_compat = ">=1.21.9 <=1.21.10"
-mod.mc_releases = ["1.21.10"]
-deps.fabric_api = "0.138.4+1.21.10"
-deps.nec = "4.4.9+1.21.10"
-
 ["1.21.11"]
 mod.mc_compat = "1.21.11"
 mod.mc_releases = ["1.21.11"]
