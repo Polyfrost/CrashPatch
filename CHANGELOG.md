@@ -1,5 +1,6 @@
 ## Unreleased changes
 - Updated to OneConfig 1.11.0
+- Dropped support for Minecraft 1.21.4–1.21.10
 
 ## 2.3.1
 - Show the CrashPatch screen when Hotwire's Anti-Crash recovers from a crash, with Hotwire's details in its own tab
