@@ -1,3 +1,6 @@
+## Unreleased changes
+- Updated to OneConfig 1.11.0
+
 ## 2.3.1
 - Show the CrashPatch screen when Hotwire's Anti-Crash recovers from a crash, with Hotwire's details in its own tab
 - Let Hotwire's Anti-Crash handle crashes before NotEnoughCrashes on 26.3
