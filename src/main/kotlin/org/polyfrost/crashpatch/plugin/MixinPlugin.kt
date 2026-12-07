@@ -18,6 +18,7 @@ class MixinPlugin : IMixinConfigPlugin {
         result.add("Mixin_EntryPointErrorForceCrashPatchUI")
         result.add("Mixin_InGameCatcherForceCrashPatchUI")
         result.add("Mixin_InGameCatcherKeepWorld")
+        result.add("Mixin_InGameCatcherResetMatrices")
         result.add("Mixin_LogCrashWhenScreenSkipped")
         //? if <26.1 {
         /*result.add("Mixin_RelayWorkerThreadCrash")
