@@ -1,5 +1,6 @@
 ## Unreleased changes
 - Fixed crash solutions showing `%gameroot%` and `%profileroot%` instead of the actual paths
+- Fixed the crash limits note in the config showing `polyui.warning` as its title
 
 ## 2.3.2
 - Added support for Minecraft 26.4
