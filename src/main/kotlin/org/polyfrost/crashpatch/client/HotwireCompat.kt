@@ -63,10 +63,7 @@ object HotwireCompat {
     }
 
     @Synchronized
-    fun onCrashOff(message: String, modIds: List<String>) {
-        val names = modIds.map { id ->
-            FabricLoader.getInstance().getModContainer(id).map { it.metadata.name }.orElse(id)
-        }
+    fun onCrashOff(message: String, names: List<String>) {
         val report = recent.firstOrNull { matches(message, it) }
         if (report == null) {
             unmatched.addFirst(message to names)
