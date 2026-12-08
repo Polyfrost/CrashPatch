@@ -1,6 +1,10 @@
 ## Unreleased changes
-- Updated to OneConfig 1.11.0
+- Updated to OneConfig 1.11.1
 - Dropped support for Minecraft 1.21.4–1.21.10
+- Fixed crash solutions showing `%gameroot%` and `%profileroot%` instead of the actual paths
+- Fixed the crash limits note in the config showing `polyui.warning` as its title
+- Fixed the Hotwire Anti-Crash notice starting with `Format error:`
+- Fixed the Hotwire Anti-Crash notice showing the mod ID instead of its name
 
 ## 2.3.1
 - Show the CrashPatch screen when Hotwire's Anti-Crash recovers from a crash, with Hotwire's details in its own tab

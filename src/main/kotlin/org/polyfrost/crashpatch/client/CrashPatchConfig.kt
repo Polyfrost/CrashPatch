@@ -33,9 +33,8 @@ object CrashPatchConfig : Config("crashpatch.json", "/assets/crashpatch/crashpat
     var disconnectCrashPatch = true
 
     @Info(
-        title = "polyui.warning",
+        title = "Warning",
         description = "It's recommended to leave the world after a few crashes, and outright quit the game if there are more; this is to avoid severe instability",
-        icon = "polyui/info.svg",
         subcategory = "Limits"
     )
     var ignored: Boolean = false
