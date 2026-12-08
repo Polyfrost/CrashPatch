@@ -1,3 +1,6 @@
+## Unreleased changes
+- Fixed crash solutions showing `%gameroot%` and `%profileroot%` instead of the actual paths
+
 ## 2.3.2
 - Added support for Minecraft 26.4
 - Updated to OneConfig 1.11.2

@@ -24,12 +24,15 @@ object CrashScanner {
         }
     }
 
-    private val placeholders = mutableListOf<ScanPlaceholder<*>>()
+    private val placeholders = listOf(
+        ScanPlaceholder("pathindicator") { "" },
+        ScanPlaceholder("gameroot") { CrashPatchConstants.gameDirectory.toAbsolutePath().toString().removeSuffix(File.separator) },
+        ScanPlaceholder("profileroot") { CrashPatchConstants.gameDirectory.resolve("OneConfig").parent.toAbsolutePath().toString().removeSuffix(File.separator) },
+    )
     private var data: CrashData? = null
 
     @JvmStatic
     fun initialize() {
-        registerDefaultPlaceholders()
         submitCacheRequest()
     }
 
@@ -120,11 +123,5 @@ object CrashScanner {
             .filterValues { it.isNotEmpty() }
             .mapValues { it.value.toList() }
             .toMutableMap()
-    }
-
-    private fun registerDefaultPlaceholders() {
-        placeholders.add(ScanPlaceholder("%pathindicator%") { "" })
-        placeholders.add(ScanPlaceholder("%gameroot%") { CrashPatchConstants.gameDirectory.toAbsolutePath().toString().removeSuffix(File.separator) })
-        placeholders.add(ScanPlaceholder("%profileroot%") { CrashPatchConstants.gameDirectory.resolve("OneConfig").parent.toAbsolutePath().toString().removeSuffix(File.separator) })
     }
 }
