@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: ["1.8.9", "1.21.1", "1.21.11", "26.1", "26.2", "26.3", "26.4-rc-2"]
+        version: ["1.8.9", "1.21.1", "1.21.11", "26.1", "26.2", "26.3", "26.4"]
 
     steps:
       - uses: actions/checkout@v6
