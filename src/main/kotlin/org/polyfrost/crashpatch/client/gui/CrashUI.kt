@@ -96,7 +96,7 @@ class CrashUI @JvmOverloads constructor(
 
     private val hotwireLines: List<String> by lazy {
         val turnedOff = if (hotwireTurnedOff.isEmpty()) emptyList()
-        else listOf(translate("crashpatch.hotwire.turned_off").format(hotwireTurnedOff.joinToString(", ")))
+        else listOf(translate("crashpatch.hotwire.turned_off", hotwireTurnedOff.joinToString(", ")))
         turnedOff + HotwireDetails.lines(scanText)
     }
 
@@ -308,10 +308,10 @@ class CrashUI @JvmOverloads constructor(
         }
     }
 
-    private fun translate(key: String): String {
+    private fun translate(key: String, vararg args: Any): String {
         //~ if = 1.8.9 'I18n.get(' -> 'I18n.translate('
-        val translated = I18n.get(key)
-        return if (translated == key) fallbackLang[key] ?: key else translated
+        val translated = I18n.get(key, *args)
+        return if (translated == key) fallbackLang[key]?.format(*args) ?: key else translated
     }
 
     enum class GuiType(val title: String) {
