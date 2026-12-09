@@ -32,7 +32,7 @@ stonecutter {
             version(ver, versionOverrides[ver] ?: ver)
         }
 
-        vcsVersion = "26.3"
+        vcsVersion = "26.4"
     }
 }
 
