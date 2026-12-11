@@ -3,6 +3,8 @@ package org.polyfrost.crashpatch.mixin;
 //? if > 1.8.9 {
 import fudge.notenoughcrashes.mixinhandlers.InGameCatcher;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.multiplayer.ClientPacketListener;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -41,6 +43,13 @@ public class Mixin_InGameCatcherKeepWorld {
     private static boolean crashpatch$decideKeepWorld() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.hasSingleplayerServer()) return false;
+        if (!crashpatch$canTick(mc)) {
+            //? if >= 1.21.6 {
+            mc.level.disconnect(ClientLevel.DEFAULT_QUIT_MESSAGE);
+            //?} else
+            //mc.level.disconnect();
+            return false;
+        }
 
         long now = System.currentTimeMillis();
         if (crashpatch$keptAliveAt != 0L && now - crashpatch$keptAliveAt <= CRASH_WINDOW_MS) {
@@ -50,6 +59,13 @@ public class Mixin_InGameCatcherKeepWorld {
 
         crashpatch$keptAliveAt = now;
         return true;
+    }
+
+    @Unique
+    private static boolean crashpatch$canTick(Minecraft mc) {
+        if (mc.player == null || mc.gameMode == null) return false;
+        ClientPacketListener connection = mc.getConnection();
+        return connection != null && connection.getConnection().isConnected();
     }
 }
 //?}
