@@ -35,16 +35,21 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
           distribution: "temurin"
           java-version: |
             21
             25
+          mvn-mirrors:
+            central-mirror:https://maven-central.storage-download.googleapis.com/maven2/:central
 
       - uses: gradle/actions/setup-gradle@v5
 
-      - run: chmod +x ./gradlew
+      - run: |
+          chmod +x ./gradlew
+          echo 'org.gradle.mirror.maven.settings=true' >> gradle.properties
+
       - name: Build Stonecutter version
         run: |
           ./gradlew ":${{ matrix.version }}:build"
