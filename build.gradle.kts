@@ -122,9 +122,6 @@ dependencies {
     include(implementation("gs.mclo:api:${sc.properties.get<String>("deps.mclo")}")!!)
 
     modImplementation("org.polyfrost.oneconfig:$mcline-$loader:$oneconfigversion")
-    for (module in arrayOf("config", "config-impl", "internal")) {
-        implementation("org.polyfrost.oneconfig:$module:$oneconfigversion")
-    }
 
     testImplementation("org.junit.jupiter:junit-jupiter:${sc.properties.get<String>("deps.junit")}")
     testImplementation("net.fabricmc:fabric-loader-junit:$loaderversion")
