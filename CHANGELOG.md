@@ -1,3 +1,9 @@
+## Unreleased changes
+- Fixed crash solutions showing `%gameroot%` and `%profileroot%` instead of the actual paths
+- Fixed the crash limits note in the config showing `polyui.warning` as its title
+- Fixed the Hotwire Anti-Crash notice starting with `Format error:`
+- Fixed the Hotwire Anti-Crash notice showing the mod ID instead of its name
+
 ## 2.3.2
 - Added support for Minecraft 26.4
 - Updated to OneConfig 1.11.2

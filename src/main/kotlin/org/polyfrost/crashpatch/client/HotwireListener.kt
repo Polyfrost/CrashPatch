@@ -5,9 +5,12 @@ import dev.moon.hotwire.api.HotwireApi
 
 internal object HotwireListener {
     fun register() {
-        HotwireApi.getInstance().addListener { result ->
+        val api = HotwireApi.getInstance()
+        api.addListener { result ->
             if (result.isDone && result.message().contains(" threw at ")) {
-                HotwireCompat.onCrashOff(result.message(), result.switched())
+                // Fabric Loader forgets mods Hotwire turned off, but Hotwire still knows their names
+                val names = result.switched().map { id -> api.findMod(id).map { it.name() }.orElse(id) }
+                HotwireCompat.onCrashOff(result.message(), names)
             }
         }
     }
