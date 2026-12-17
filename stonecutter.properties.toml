@@ -55,7 +55,7 @@ deps.nec = "4.5.0+26.3"
 
 ["26.4"]
 mod.mc_compat = "~26.4"
-mod.mc_releases = ["26.4"]
+mod.mc_releases = ["26.4", "26.4.1"]
 deps.fabric_loader = "0.20.1"
 deps.fabric_api = "0.169.2+26.4"
 deps.nec = "4.5.1+26.4-rc-1"
