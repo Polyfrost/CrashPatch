@@ -5,6 +5,6 @@ data class ScanPlaceholder<T>(
     val value: () -> T
 ) {
     fun replace(text: String): String {
-        return text.replace("%${name}%", value.invoke().toString())
+        return text.replace("%$name%", value.invoke().toString())
     }
 }

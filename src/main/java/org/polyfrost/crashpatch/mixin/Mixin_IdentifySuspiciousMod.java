@@ -24,8 +24,11 @@ import java.util.List;
 
 @Mixin(value = CrashReport.class, priority = 500)
 public class Mixin_IdentifySuspiciousMod implements CrashReportHook {
-    @Shadow @Final private Throwable exception;
-    @Unique private String crashpatch$suspectedMod;
+    @Shadow
+    @Final
+    private Throwable exception;
+    @Unique
+    private String crashpatch$suspectedMod;
 
     @Inject(
             method = "<init>",
@@ -54,7 +57,8 @@ public class Mixin_IdentifySuspiciousMod implements CrashReportHook {
         builder.append("\n\n");
     }
 
-    @Override @Unique
+    @Override
+    @Unique
     public String crashpatch$getSuspectedMod() {
         return crashpatch$suspectedMod;
     }
