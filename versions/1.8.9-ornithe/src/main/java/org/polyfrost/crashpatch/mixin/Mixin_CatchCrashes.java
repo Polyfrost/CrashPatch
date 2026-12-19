@@ -55,7 +55,7 @@ public abstract class Mixin_CatchCrashes {
     @Shadow volatile boolean running;
     @Shadow private boolean crashed;
     @Shadow private CrashReport crashReport;
-    // shortcut: write-only @Shadow fields trip UnusedVariable until polyfrost-gradle exempts @Shadow fields
+    // only written: setting the shadowed field is how this changes Minecraft's own state
     @SuppressWarnings("UnusedVariable")
     @Shadow private long f3CTime;
     @Shadow public Options options;
@@ -68,7 +68,7 @@ public abstract class Mixin_CatchCrashes {
     @Shadow public Screen screen;
     @Shadow public int width;
     @Shadow public int height;
-    // shortcut: write-only @Shadow fields trip UnusedVariable until polyfrost-gradle exempts @Shadow fields
+    // only written: setting the shadowed field is how this changes Minecraft's own state
     @SuppressWarnings("UnusedVariable")
     @Shadow private int attackCooldown;
     @Shadow public GameRenderer gameRenderer;
