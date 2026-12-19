@@ -13,7 +13,8 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 @Mixin(value = InGameCatcher.class)
 public class Mixin_InGameCatcherForceCrashPatchUI {
-    @Unique private static CrashReport crashpatch$crashReport;
+    @Unique
+    private static CrashReport crashpatch$crashReport;
 
     // NEC 4.5.0 moved the body into a private overload that also takes the crashing world
     //~ if >= 26.3 '"displayCrashScreen"' -> '"displayCrashScreen(Lnet/minecraft/CrashReport;IZLjava/nio/file/Path;)V"'

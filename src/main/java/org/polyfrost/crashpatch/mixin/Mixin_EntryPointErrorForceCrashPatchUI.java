@@ -12,7 +12,8 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 @Mixin(value = EntryPointCatcher.class)
 public class Mixin_EntryPointErrorForceCrashPatchUI {
-    @Shadow(remap = false) private static CrashReport crashReport;
+    @Shadow(remap = false)
+    private static CrashReport crashReport;
 
     //? if < 26.2 {
     /*@ModifyArg(method = "displayInitErrorScreen", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;setScreen(Lnet/minecraft/client/gui/screens/Screen;)V"), index = 0)

@@ -42,5 +42,4 @@ class MixinPlugin : IMixinConfigPlugin {
         mixinInfo: IMixinInfo
     ) {
     }
-
 }

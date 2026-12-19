@@ -14,5 +14,4 @@ object CrashPatchConstants {
 
     @JvmField
     var recoveredFromCrash = false
-
 }

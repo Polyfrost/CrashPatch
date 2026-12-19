@@ -15,11 +15,14 @@ import org.spongepowered.asm.mixin.Unique;
 @Mixin(value = InGameCatcher.class, remap = false)
 public class Mixin_InGameCatcherKeepWorld {
 
-    @Unique private static final long CRASH_WINDOW_MS = 10_000L;
+    @Unique
+    private static final long CRASH_WINDOW_MS = 10_000L;
 
-    @Unique private static long crashpatch$keptAliveAt = 0L;
+    @Unique
+    private static long crashpatch$keptAliveAt = 0L;
 
-    @Unique private static Boolean crashpatch$latchedDecision = null;
+    @Unique
+    private static Boolean crashpatch$latchedDecision = null;
 
     //? if 1.21.1 {
     /*@WrapMethod(method = "cleanupBeforeMinecraft")
