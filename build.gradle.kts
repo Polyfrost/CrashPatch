@@ -206,6 +206,7 @@ tasks {
             "minecraft_version_range" to versionrange,
             "loader_version" to loaderversion,
             "oneconfig_version" to oneconfigversion,
+            "polycompose_version" to sc.properties.get<String>("deps.polycompose"),
             "nec_version" to sc.properties.getOrNull<String>("deps.nec").orEmpty().substringBefore('+'),
         )
 
