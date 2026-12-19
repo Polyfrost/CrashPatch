@@ -78,7 +78,7 @@ object CrashScanner {
                 }, map.key == key)
             }.toMutableList())
         } catch (t: Throwable) {
-            t.printStackTrace()
+            LOGGER.error("Failed to scan for crash solutions", t)
             null
         }
     }
@@ -90,8 +90,8 @@ object CrashScanner {
         catalog.fixTypes.forEachIndexed { idx: Int, type: FixType ->
             val ignore: Boolean =
                 type.noInGameDisplay ||
-                (type.serverCrashes && !isServerCrash) ||
-                (!type.serverCrashes && isServerCrash)
+                    (type.serverCrashes && !isServerCrash) ||
+                    (!type.serverCrashes && isServerCrash)
 
             if (ignore) {
                 ignoredTypeIds += idx

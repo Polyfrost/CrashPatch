@@ -76,5 +76,4 @@ object CrashPatchConfig : Config("crashpatch.json", "/assets/crashpatch/crashpat
         HASTEBIN("hst.sh"),
         MCLOGS("mclo.gs (Aternos)")
     }
-
 }

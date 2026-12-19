@@ -24,25 +24,27 @@ import java.util.List;
 
 @Mixin(value = CrashReport.class, priority = 500)
 public class Mixin_IdentifySuspiciousMod implements CrashReportHook {
-    @Shadow @Final private Throwable exception;
-    @Unique private String crashpatch$suspectedMod;
+    @Shadow
+    @Final
+    private Throwable exception;
+    @Unique
+    private String crashpatch$suspectedMod;
 
     @Inject(
             method = "<init>",
             at = @At("TAIL")
     )
-    private void afterPopulateEnvironment(CallbackInfo ci) {
+    private void crashpatch$afterPopulateEnvironment(CallbackInfo ci) {
         ModMetadata suspiciousMod = ModIdentifier.INSTANCE.identifyFromStacktrace((CrashReport) (Object) this, this.exception);
         crashpatch$suspectedMod = (suspiciousMod == null ? "Unknown" : suspiciousMod.getName());
         HotwireCompat.noteReport((CrashReport) (Object) this);
     }
 
     @Inject(
-            //~ if = 1.8.9 'getDetails' -> 'addDetails'
             method = "getDetails(Ljava/lang/StringBuilder;)V",
             at = @At("TAIL")
     )
-    private void afterDetails(StringBuilder builder, CallbackInfo ci) {
+    private void crashpatch$afterDetails(StringBuilder builder, CallbackInfo ci) {
         List<String> suppressed = LogScanner.reportLines();
         if (suppressed.isEmpty()) return;
 
@@ -54,7 +56,8 @@ public class Mixin_IdentifySuspiciousMod implements CrashReportHook {
         builder.append("\n\n");
     }
 
-    @Override @Unique
+    @Override
+    @Unique
     public String crashpatch$getSuspectedMod() {
         return crashpatch$suspectedMod;
     }

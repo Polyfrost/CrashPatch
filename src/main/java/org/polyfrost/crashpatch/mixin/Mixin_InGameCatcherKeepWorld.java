@@ -1,34 +1,43 @@
 package org.polyfrost.crashpatch.mixin;
 
 //? if > 1.8.9 {
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import fudge.notenoughcrashes.mixinhandlers.InGameCatcher;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+//? if 1.21.1
+//import java.util.Queue;
 
 @Mixin(value = InGameCatcher.class, remap = false)
 public class Mixin_InGameCatcherKeepWorld {
 
-    @Unique private static final long CRASH_WINDOW_MS = 10_000L;
+    @Unique
+    private static final long CRASH_WINDOW_MS = 10_000L;
 
-    @Unique private static long crashpatch$keptAliveAt = 0L;
+    @Unique
+    private static long crashpatch$keptAliveAt = 0L;
 
-    @Unique private static Boolean crashpatch$latchedDecision = null;
+    @Unique
+    private static Boolean crashpatch$latchedDecision = null;
 
-    @Inject(method = "cleanupBeforeMinecraft", at = @At("HEAD"), cancellable = true)
-    private static void crashpatch$keepWorldOnCleanup(CallbackInfo ci) {
-        boolean keep = crashpatch$decideKeepWorld();
-        crashpatch$latchedDecision = keep;
-        if (keep) ci.cancel();
+    //? if 1.21.1 {
+    /*@WrapMethod(method = "cleanupBeforeMinecraft")
+    private static void crashpatch$keepWorldOnCleanup(Queue<Runnable> tasks, Operation<Void> original) {
+        if (!crashpatch$latchKeepWorld()) original.call(tasks);
     }
+    *///?} else {
+    @WrapMethod(method = "cleanupBeforeMinecraft")
+    private static void crashpatch$keepWorldOnCleanup(Operation<Void> original) {
+        if (!crashpatch$latchKeepWorld()) original.call();
+    }
+    //?}
 
-    @Inject(method = "resetCriticalGameState", at = @At("HEAD"), cancellable = true)
-    private static void crashpatch$keepWorldOnReset(CallbackInfo ci) {
+    @WrapMethod(method = "resetCriticalGameState")
+    private static void crashpatch$keepWorldOnReset(Operation<Void> original) {
         boolean keep;
         if (crashpatch$latchedDecision != null) {
             keep = crashpatch$latchedDecision;
@@ -36,7 +45,14 @@ public class Mixin_InGameCatcherKeepWorld {
         } else {
             keep = crashpatch$decideKeepWorld();
         }
-        if (keep) ci.cancel();
+        if (!keep) original.call();
+    }
+
+    @Unique
+    private static boolean crashpatch$latchKeepWorld() {
+        boolean keep = crashpatch$decideKeepWorld();
+        crashpatch$latchedDecision = keep;
+        return keep;
     }
 
     @Unique

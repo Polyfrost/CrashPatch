@@ -3,6 +3,8 @@ package org.polyfrost.crashpatch.mixin;
 //? if > 1.8.9 {
 import com.bawnorton.mixinsquared.TargetHandler;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import fudge.notenoughcrashes.mixinhandlers.EntryPointCatcher;
 import net.minecraft.client.Minecraft;
 //? if >= 26.2
@@ -12,8 +14,6 @@ import org.polyfrost.crashpatch.client.gui.CrashUI;
 import org.polyfrost.oneconfig.api.ui.v1.platform.OneConfigComposeScreen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 //? if < 26.2 {
 /*@Mixin(value = Minecraft.class, priority = 1500)
@@ -40,19 +40,17 @@ public class Mixin_CrashPatchInitUI {
                     target = "Lfudge/notenoughcrashes/mixinhandlers/EntryPointCatcher;crashedDuringStartup()Z"
             )
     )
-    private boolean setScreenDontResetCrashScreen(boolean original) {
+    private boolean crashpatch$setScreenDontResetCrashScreen(boolean original) {
         return false;
     }
     //? }
 
-    @Inject(
-            method = "setScreen",
-            at = @At("HEAD"),
-            cancellable = true
-    )
-    private void setScreenDontResetCrashScreen(Screen screen, CallbackInfo ci) {
-        if (EntryPointCatcher.crashedDuringStartup() && !(screen instanceof OneConfigComposeScreen && screen == CrashUI.Companion.getCurrentInstance())) {
-            ci.cancel();
+    // identity check: only the CrashUI instance currently shown may replace the init crash screen
+    @SuppressWarnings("ReferenceEquality")
+    @WrapMethod(method = "setScreen")
+    private void crashpatch$setScreenDontResetCrashScreen(Screen screen, Operation<Void> original) {
+        if (!EntryPointCatcher.crashedDuringStartup() || (screen instanceof OneConfigComposeScreen && screen == CrashUI.Companion.getCurrentInstance())) {
+            original.call(screen);
         }
     }
 }

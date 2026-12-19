@@ -71,7 +71,7 @@ class LogScannerWiringTest {
     @Test
     fun `our section does not steal the head stacktrace`() {
         LogScanner.install()
-        val errors = LogScanner.suppressedErrors as MutableList<LogScanner.SuppressedError>
+        val errors = LogScanner.suppressedErrors
         val saved = errors.toList()
         try {
             for (withCategory in listOf(true, false)) {
@@ -153,8 +153,7 @@ class LogScannerWiringTest {
     private fun String.sections(): Int = split(SECTION_HEADER).size - 1
 
     private fun withNoRecordedErrors(block: (MutableList<LogScanner.SuppressedError>) -> Unit) {
-        @Suppress("UNCHECKED_CAST")
-        val errors = LogScanner.suppressedErrors as MutableList<LogScanner.SuppressedError>
+        val errors = LogScanner.suppressedErrors
         val saved = errors.toList()
         errors.clear()
         try {

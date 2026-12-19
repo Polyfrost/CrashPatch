@@ -7,29 +7,33 @@ import net.minecraft.client.gui.screens.Screen
 import org.polyfrost.crashpatch.client.CrashPatchConfig
 import org.polyfrost.crashpatch.client.crashes.CrashScanner
 import org.polyfrost.crashpatch.client.gui.CrashUI
-import org.polyfrost.crashpatch.mixin.Mixin_AccessDisconnectReason
 import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
 import org.polyfrost.oneconfig.api.ui.v1.platform.OneConfigScreens
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo
 
 object DisconnectedScreenHook {
+    /**
+     * Shows CrashPatch's screen in place of a disconnect screen with known solutions.
+     *
+     * @return whether CrashPatch's screen replaced [screen].
+     */
     @JvmStatic
-    fun onScreenDisplayed(screen: Screen?, ci: CallbackInfo) {
+    fun onScreenDisplayed(screen: Screen?): Boolean {
         if (screen is DisconnectedScreen && CrashPatchConfig.disconnectCrashPatch) {
             val reason = reason(screen)
             val scan = CrashScanner.scan(reason, true)
             if (scan != null && scan.solutions.size > 1) {
                 val ui = CrashUI(reason, null, reason, CrashUI.GuiType.DISCONNECT).create()
                 OneConfigScreens.display(ui)
-                if (OneConfigScreens.current() === ui) ci.cancel()
+                return OneConfigScreens.current() === ui
             }
         }
+        return false
     }
 
-    private fun reason(screen: Screen): String {
+    private fun reason(screen: DisconnectedScreen): String {
         //? if > 1.8.9 {
-        return (screen as Mixin_AccessDisconnectReason).info.reason.string
+        return screen.details.reason.string
         //?} else
-        //return (screen as Mixin_AccessDisconnectReason).reason.string
+        //return screen.reason.string
     }
 }

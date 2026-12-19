@@ -1,7 +1,9 @@
 package org.polyfrost.crashpatch.hooks;
 
 public interface CrashReportHook {
-    String crashpatch$getSuspectedMod();
+    default String crashpatch$getSuspectedMod() {
+        throw new AssertionError("Implemented by Mixin_IdentifySuspiciousMod");
+    }
 
     default String getSuspectedMod() {
         return crashpatch$getSuspectedMod();

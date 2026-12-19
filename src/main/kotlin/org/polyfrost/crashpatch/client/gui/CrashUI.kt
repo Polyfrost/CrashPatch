@@ -1,12 +1,23 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+// the crash screen is built on OneConfig's screen API and design-ui, which are both still experimental
+@file:OptIn(ExperimentalOneConfigUiApi::class, ExperimentalDesignUiApi::class)
 
 package org.polyfrost.crashpatch.client.gui
 
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
@@ -23,35 +34,36 @@ import org.polyfrost.crashpatch.client.crashes.CrashScan
 import org.polyfrost.crashpatch.client.crashes.CrashScanner
 import org.polyfrost.crashpatch.client.crashes.HotwireDetails
 import org.polyfrost.crashpatch.client.crashes.LogScanner
-import org.polyfrost.crashpatch.hooks.CrashReportHook
-import org.polyfrost.oneconfig.api.notifications.v1.NotificationType
+import org.polyfrost.design.ui.ExperimentalDesignUiApi
+import org.polyfrost.design.ui.a11y.A11yRole
+import org.polyfrost.design.ui.components.ButtonDefaults
+import org.polyfrost.design.ui.components.CenteredPanel
+import org.polyfrost.design.ui.components.CodeBlock
+import org.polyfrost.design.ui.components.ControlSize
+import org.polyfrost.design.ui.components.ControlStyle
+import org.polyfrost.design.ui.components.Icon
+import org.polyfrost.design.ui.components.IconButton
+import org.polyfrost.design.ui.components.LinkText
+import org.polyfrost.design.ui.components.ScrollContainer
+import org.polyfrost.design.ui.components.StatusText
+import org.polyfrost.design.ui.components.StatusTone
+import org.polyfrost.design.ui.components.TabItem
+import org.polyfrost.design.ui.components.TabRow
+import org.polyfrost.design.ui.components.TabStyle
+import org.polyfrost.design.ui.components.Text
+import org.polyfrost.design.ui.components.TextButton
+import org.polyfrost.design.ui.components.control
+import org.polyfrost.design.ui.components.rememberStatusMessage
+import org.polyfrost.design.ui.theme.PolyTheme
+import org.polyfrost.design.ui.theme.legibleOn
 import org.polyfrost.oneconfig.api.platform.v1.DesktopHelper
 import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
 import org.polyfrost.oneconfig.api.ui.v1.OneConfigPrefs
-import org.polyfrost.oneconfig.api.ui.v1.a11y.A11yRole
-import org.polyfrost.oneconfig.api.ui.v1.components.ButtonDefaults
-import org.polyfrost.oneconfig.api.ui.v1.components.CenteredPanel
-import org.polyfrost.oneconfig.api.ui.v1.components.CodeBlock
-import org.polyfrost.oneconfig.api.ui.v1.components.ControlSize
-import org.polyfrost.oneconfig.api.ui.v1.components.ControlStyle
-import org.polyfrost.oneconfig.api.ui.v1.components.Icon
-import org.polyfrost.oneconfig.api.ui.v1.components.IconButton
-import org.polyfrost.oneconfig.api.ui.v1.components.LinkText
-import org.polyfrost.oneconfig.api.ui.v1.components.ScrollContainer
-import org.polyfrost.oneconfig.api.ui.v1.components.StatusText
-import org.polyfrost.oneconfig.api.ui.v1.components.TabItem
-import org.polyfrost.oneconfig.api.ui.v1.components.TabRow
-import org.polyfrost.oneconfig.api.ui.v1.components.TabStyle
-import org.polyfrost.oneconfig.api.ui.v1.components.Text
-import org.polyfrost.oneconfig.api.ui.v1.components.TextButton
-import org.polyfrost.oneconfig.api.ui.v1.components.oneConfigClickable
-import org.polyfrost.oneconfig.api.ui.v1.components.rememberStatusMessage
 import org.polyfrost.oneconfig.api.ui.v1.platform.OneConfigComposeScreen
-import org.polyfrost.oneconfig.api.ui.v1.theme.OneConfigTheme
-import org.polyfrost.oneconfig.api.ui.v1.theme.legibleOn
 import org.polyfrost.oneconfig.utils.v1.ClipboardHelper
 import java.io.File
 import java.net.URI
+import java.util.Locale
 
 class CrashUI @JvmOverloads constructor(
     private val scanText: String,
@@ -71,7 +83,7 @@ class CrashUI @JvmOverloads constructor(
         /*report.build(),
         report.file,
         *///?}
-        LogScanner.refineSuspect((report as CrashReportHook).suspectedMod),
+        LogScanner.refineSuspect(report.suspectedMod),
         type,
         report.exception,
         hotwireTurnedOff,
@@ -127,7 +139,6 @@ class CrashUI @JvmOverloads constructor(
 
     override val closeOnEscape: Boolean get() = type != GuiType.INIT
 
-    //~ if = 1.8.9 'client.level' -> 'client.world'
     override fun blurAlpha(): Float = if (client.level == null && !OneConfigPrefs.reduceTransparency) 1f else super.blurAlpha()
 
     override fun onClosed() {
@@ -145,8 +156,8 @@ class CrashUI @JvmOverloads constructor(
         val status = rememberStatusMessage(durationMillis = 0L)
         val tabScroll = rememberScrollState()
 
-        val current = OneConfigTheme.current
-        val typography = OneConfigTheme.typography
+        val current = PolyTheme.current
+        val typography = PolyTheme.typography
         val spacing = current.spacing
         CenteredPanel(width = 650.dp) {
             Column(
@@ -187,7 +198,7 @@ class CrashUI @JvmOverloads constructor(
                 Spacer(Modifier.height(spacing.m))
                 Text(
                     text = suspect,
-                    color = OneConfigTheme.accent.legibleOn(current.pageSurface),
+                    color = PolyTheme.accent.legibleOn(current.pageSurface),
                     style = typography.title,
                 )
 
@@ -215,7 +226,7 @@ class CrashUI @JvmOverloads constructor(
                         actions = {
                             IconButton("copy", translate("crashpatch.copy"), onClick = {
                                 ClipboardHelper.setString(activeSolution.solutions.joinToString("\n"))
-                                status.show(translate("crashpatch.status.copied"), NotificationType.SUCCESS)
+                                status.show(translate("crashpatch.status.copied"), StatusTone.Success)
                             })
                             IconButton("upload", translate("crashpatch.upload"), onClick = {
                                 val body = buildString {
@@ -225,14 +236,14 @@ class CrashUI @JvmOverloads constructor(
                                 }
                                 val link = LogUploader.upload(body)
                                 if (link == null) {
-                                    status.show(translate("crashpatch.status.upload_failed"), NotificationType.ERROR)
+                                    status.show(translate("crashpatch.status.upload_failed"), StatusTone.Danger)
                                 } else {
                                     ClipboardHelper.setString(link)
                                     val opened = DesktopHelper.browse(URI.create(link))
                                     if (opened) {
-                                        status.show(translate("crashpatch.status.uploaded"), NotificationType.SUCCESS)
+                                        status.show(translate("crashpatch.status.uploaded"), StatusTone.Success)
                                     } else {
-                                        status.show(translate("crashpatch.status.upload_copied"), NotificationType.WARNING)
+                                        status.show(translate("crashpatch.status.upload_copied"), StatusTone.Warning)
                                     }
                                 }
                             })
@@ -254,7 +265,7 @@ class CrashUI @JvmOverloads constructor(
                     val discord = translate("crashpatch.link.discord.polyfrost")
                     val openDiscord = {
                         val opened = DesktopHelper.browse(URI.create(discord))
-                        if (!opened) status.show(translate("crashpatch.status.discord_failed"), NotificationType.ERROR)
+                        if (!opened) status.show(translate("crashpatch.status.discord_failed"), StatusTone.Danger)
                     }
                     val discordHover = remember { MutableInteractionSource() }
                     Icon(
@@ -263,7 +274,7 @@ class CrashUI @JvmOverloads constructor(
                         modifier = Modifier
                             .size(28.dp)
                             .focusProperties { canFocus = false }
-                            .oneConfigClickable(null, openDiscord, role = A11yRole.Link, indication = false, interactionSource = discordHover),
+                            .control(null, openDiscord, role = A11yRole.Link, indication = false, interactionSource = discordHover),
                         tint = current.textColor,
                     )
                     LinkText(discord, onClick = openDiscord, interactionSource = discordHover, style = typography.body)
@@ -291,7 +302,7 @@ class CrashUI @JvmOverloads constructor(
                         onClick = {
                             val target = file ?: return@TextButton
                             val opened = DesktopHelper.open(target)
-                            if (!opened) status.show(translate("crashpatch.status.log_failed"), NotificationType.ERROR)
+                            if (!opened) status.show(translate("crashpatch.status.log_failed"), StatusTone.Danger)
                         },
                         enabled = file != null,
                         trailing = {
@@ -309,9 +320,8 @@ class CrashUI @JvmOverloads constructor(
     }
 
     private fun translate(key: String, vararg args: Any): String {
-        //~ if = 1.8.9 'I18n.get(' -> 'I18n.translate('
         val translated = I18n.get(key, *args)
-        return if (translated == key) fallbackLang[key]?.format(*args) ?: key else translated
+        return if (translated == key) fallbackLang[key]?.format(Locale.ROOT, *args) ?: key else translated
     }
 
     enum class GuiType(val title: String) {
