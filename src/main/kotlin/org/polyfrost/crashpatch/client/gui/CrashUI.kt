@@ -320,7 +320,6 @@ class CrashUI @JvmOverloads constructor(
     }
 
     private fun translate(key: String, vararg args: Any): String {
-        //~ if = 1.8.9 'I18n.get(' -> 'I18n.translate('
         val translated = I18n.get(key, *args)
         return if (translated == key) fallbackLang[key]?.format(Locale.ROOT, *args) ?: key else translated
     }
