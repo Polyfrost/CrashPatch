@@ -78,7 +78,7 @@ object CrashScanner {
                 }, map.key == key)
             }.toMutableList())
         } catch (t: Throwable) {
-            t.printStackTrace()
+            LOGGER.error("Failed to scan for crash solutions", t)
             null
         }
     }

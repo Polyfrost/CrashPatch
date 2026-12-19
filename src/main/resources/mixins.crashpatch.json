@@ -1,19 +1,11 @@
 {
   "required": true,
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "${java}",
   "minVersion": "0.8",
   "package": "org.polyfrost.crashpatch.mixin",
   "plugin": "org.polyfrost.crashpatch.plugin.MixinPlugin",
   "injectors": {
     "defaultRequire": 1,
     "maxShiftBy": 5
-  },
-  "mixins": [
-      "Mixin_AccessDisconnectReason",
-      "Mixin_IdentifySuspiciousMod",
-      "Mixin_WarnIfConnectionStuck",
-      "Mixin_DebugRequestedCrash",
-      "Mixin_OverrideDisconnectedScreen",
-      "Mixin_PreInitializeCrashPatch"
-  ]
+  }
 }

@@ -19,7 +19,7 @@ public class Mixin_EntryPointErrorForceCrashPatchUI {
     *///? } else {
     @ModifyArg(method = "displayInitErrorScreen", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;setScreenAndShow(Lnet/minecraft/client/gui/screens/Screen;)V"), index = 0)
     //? }
-    private static Screen useCrashPatchGui(Screen screen) {
+    private static Screen crashpatch$useCrashPatchGui(Screen screen) {
         return new CrashUI(crashReport, CrashUI.GuiType.INIT).create();
     }
 }

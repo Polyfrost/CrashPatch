@@ -30,7 +30,7 @@ object CrashPatchClient {
 
         //? if = 1.8.9 {
         /*if (System.getProperty("polyfrost.crashpatch.init_crash") == "true") {
-            throw RuntimeException("Crash requested by CrashPatch")
+            error("Crash requested by CrashPatch")
         }
         *///?}
     }

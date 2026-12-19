@@ -11,31 +11,7 @@ import org.objectweb.asm.tree.ClassNode
 
 class MixinPlugin : IMixinConfigPlugin {
 
-    override fun getMixins(): MutableList<String> {
-        val result = mutableListOf<String>()
-
-        //? if > 1.8.9 {
-        result.add("Mixin_EntryPointErrorForceCrashPatchUI")
-        result.add("Mixin_InGameCatcherForceCrashPatchUI")
-        result.add("Mixin_InGameCatcherKeepWorld")
-        result.add("Mixin_InGameCatcherResetMatrices")
-        result.add("Mixin_KeepReportWhenSystemDetailsFail")
-        result.add("Mixin_LogCrashWhenScreenSkipped")
-        //? if <26.1 {
-        /*result.add("Mixin_RelayWorkerThreadCrash")
-        *///? }
-        //? if >=26.3
-        result.add("Mixin_CatchFrameOutsideHotwire")
-        result.add("Mixin_CrashPatchInitUI")
-        result.add("Mixin_CrashInitGui")
-        result.add("Mixin_ModLoaders_Debug")
-        //?} else {
-        /*result.add("Mixin_CatchCrashes")
-        result.add("Mixin_AccessBufferBuilder")
-        *///?}
-
-        return result
-    }
+    override fun getMixins(): MutableList<String>? = null
 
     override fun getRefMapperConfig(): String? = null
     override fun shouldApplyMixin(targetClassName: String, mixinClassName: String): Boolean = true

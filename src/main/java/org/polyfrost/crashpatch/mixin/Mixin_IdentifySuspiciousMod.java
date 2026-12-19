@@ -31,7 +31,7 @@ public class Mixin_IdentifySuspiciousMod implements CrashReportHook {
             method = "<init>",
             at = @At("TAIL")
     )
-    private void afterPopulateEnvironment(CallbackInfo ci) {
+    private void crashpatch$afterPopulateEnvironment(CallbackInfo ci) {
         ModMetadata suspiciousMod = ModIdentifier.INSTANCE.identifyFromStacktrace((CrashReport) (Object) this, this.exception);
         crashpatch$suspectedMod = (suspiciousMod == null ? "Unknown" : suspiciousMod.getName());
         HotwireCompat.noteReport((CrashReport) (Object) this);
@@ -42,7 +42,7 @@ public class Mixin_IdentifySuspiciousMod implements CrashReportHook {
             method = "getDetails(Ljava/lang/StringBuilder;)V",
             at = @At("TAIL")
     )
-    private void afterDetails(StringBuilder builder, CallbackInfo ci) {
+    private void crashpatch$afterDetails(StringBuilder builder, CallbackInfo ci) {
         List<String> suppressed = LogScanner.reportLines();
         if (suppressed.isEmpty()) return;
 
