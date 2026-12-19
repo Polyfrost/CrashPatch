@@ -10,9 +10,8 @@ enum class MatchMethod {
     companion object {
         @JvmField val CODEC: Codec<MatchMethod> = Codec.STRING.xmap(::from, MatchMethod::name)
 
-        @Suppress("EnumValuesSoftDeprecate")
         fun from(name: String): MatchMethod {
-            return values().firstOrNull { it.name.equals(name, ignoreCase = true) } ?: CONTAINS
+            return entries.firstOrNull { it.name.equals(name, ignoreCase = true) } ?: CONTAINS
         }
     }
 }

@@ -1,5 +1,6 @@
 package org.polyfrost.crashpatch.mixin;
 
+//? if > 1.8.9 {
 import net.minecraft.client.Minecraft;
 import org.polyfrost.crashpatch.client.gui.CrashUI;
 import org.spongepowered.asm.mixin.Mixin;
@@ -12,9 +13,10 @@ import java.util.Objects;
 @Mixin(Minecraft.class)
 public abstract class Mixin_CrashInitGui {
     @Inject(method = "runTick", at = @At("HEAD"))
-    private void crashInitGui(boolean bl, CallbackInfo ci) throws Throwable {
+    private void crashpatch$crashInitGui(boolean bl, CallbackInfo ci) throws Throwable {
         if (CrashUI.Companion.getCurrentUI() != null && CrashUI.Companion.getCurrentUI().getShouldCrash()) {
             throw Objects.requireNonNull(CrashUI.Companion.getCurrentUI().getThrowable());
         }
     }
 }
+//?}
