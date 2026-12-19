@@ -1,10 +1,9 @@
 classTweaker v1 official
 
-#? if > 1.8.9 {
 inject-interface net/minecraft/CrashReport org/polyfrost/crashpatch/hooks/CrashReportHook
+#? if > 1.8.9 {
 accessible field net/minecraft/client/gui/screens/DisconnectedScreen details Lnet/minecraft/network/DisconnectionDetails;
 #?} else {
-#inject-interface net/minecraft/util/crash/CrashReport org/polyfrost/crashpatch/hooks/CrashReportHook
-#accessible field net/minecraft/client/gui/screen/menu/multiplayer/DisconnectedScreen reason Lnet/minecraft/network/chat/Component;
+#accessible field net/minecraft/client/gui/screens/DisconnectedScreen reason Lnet/minecraft/network/chat/Component;
 #accessible field com/mojang/blaze3d/vertex/BufferBuilder building Z
 #?}
