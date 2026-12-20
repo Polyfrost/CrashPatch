@@ -70,7 +70,7 @@ public abstract class Mixin_CatchCrashes {
     @Shadow public int height;
     // only written: setting the shadowed field is how this changes Minecraft's own state
     @SuppressWarnings("UnusedVariable")
-    @Shadow private int attackCooldown;
+    @Shadow private int missTime;
     @Shadow public GameRenderer gameRenderer;
     @Shadow @Final private Queue<FutureTask<?>> tasks;
 
@@ -278,7 +278,7 @@ public abstract class Mixin_CatchCrashes {
             if (Display.isCreated() && Display.isCloseRequested()) {
                 System.exit(0);
             }
-            attackCooldown = 10000;
+            missTime = 10000;
             screen.handleInputs();
             screen.tick();
 

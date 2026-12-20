@@ -2,7 +2,7 @@ package org.polyfrost.crashpatch.mixin;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.screen.menu.multiplayer.ConnectScreen;
+import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.Screen;
 import org.polyfrost.crashpatch.CrashPatchConstants;
 import org.polyfrost.oneconfig.api.platform.v1.DesktopHelper;
