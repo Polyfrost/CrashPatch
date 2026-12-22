@@ -3,6 +3,7 @@ package org.polyfrost.crashpatch.mixin;
 //? if > 1.8.9 {
 import com.bawnorton.mixinsquared.TargetHandler;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import fudge.notenoughcrashes.gui.InitErrorScreen;
 import fudge.notenoughcrashes.mixinhandlers.EntryPointCatcher;
 import net.minecraft.client.Minecraft;
 //? if >= 26.2
@@ -47,10 +48,11 @@ public class Mixin_CrashPatchInitUI {
     //? }
 
     // identity check: only the CrashUI instance currently shown may replace the init crash screen
+    // NEC's own screen is the fallback for when the CrashUI couldn't be used
     @SuppressWarnings("ReferenceEquality")
     @Inject(method = "setScreen", at = @At("HEAD"), cancellable = true)
     private void crashpatch$setScreenDontResetCrashScreen(@Nullable Screen screen, CallbackInfo ci) {
-        if (EntryPointCatcher.crashedDuringStartup() && !(screen instanceof OneConfigComposeScreen && screen == CrashUI.Companion.getCurrentInstance())) {
+        if (EntryPointCatcher.crashedDuringStartup() && !(screen instanceof InitErrorScreen) && !(screen instanceof OneConfigComposeScreen && screen == CrashUI.Companion.getCurrentInstance())) {
             ci.cancel();
         }
     }
