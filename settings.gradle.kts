@@ -1,5 +1,6 @@
 pluginManagement {
     repositories {
+        mavenCentral()
         val local = mavenLocal()
         val polyfrostReleases = maven("https://repo.polyfrost.org/releases") { name = "PolyfrostReleases" }
         val polyfrostSnapshots = maven("https://repo.polyfrost.org/snapshots") { name = "PolyfrostSnapshots" }
@@ -19,14 +20,12 @@ pluginManagement {
             }
         }
         exclusiveContent {
-            forRepository { maven("https://maven.neoforged.net/releases") { name = "NeoForged" } }
-            filter { includeGroupAndSubgroups("net.neoforged") }
+            forRepository { maven("https://maven.kikugie.dev/releases") { name = "KikuGie" } }
+            filter { includeGroup("dev.kikugie") }
         }
-        val kikugie = maven("https://maven.kikugie.dev/releases") { name = "KikuGie" }
-        val kikugieSnapshots = maven("https://maven.kikugie.dev/snapshots") { name = "KikuGieSnapshots" }
         exclusiveContent {
-            forRepositories(kikugie, kikugieSnapshots)
-            filter { includeGroupAndSubgroups("dev.kikugie") }
+            forRepository { maven("https://maven.kikugie.dev/snapshots") { name = "KikuGieSnapshots" } }
+            filter { includeGroup("dev.kikugie.fletching-table") }
         }
         exclusiveContent {
             forRepository { gradlePluginPortal() }
@@ -38,7 +37,6 @@ pluginManagement {
                 includeGroup("gradle.plugin.org.jetbrains.gradle.plugin.idea-ext")
             }
         }
-        mavenCentral()
     }
 }
 
