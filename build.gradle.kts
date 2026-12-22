@@ -29,6 +29,9 @@ polyfrost {
 }
 
 dependencies {
+    // OneConfig brings an older version
+    modImplementation("org.polyfrost:polycompose-${sc.current.project}:${dep("polycompose")}")
+
     val datafixerupper = "com.mojang:datafixerupper:${dep("datafixerupper")}"
     if (isOrnithe) {
         include(implementation(datafixerupper) { isTransitive = false })

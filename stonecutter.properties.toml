@@ -2,7 +2,7 @@ mod.id = "crashpatch"
 mod.name = "CrashPatch"
 mod.version = "2.3.3"
 
-deps.polycompose = "3.2.1"
+deps.polycompose = "3.2.2"
 deps.mixinsquared = "0.3.4"
 deps.mclo = "6.2.1"
 deps.datafixerupper = "4.0.26"
