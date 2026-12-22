@@ -24,6 +24,7 @@ import net.minecraft.text.LiteralText;
 import net.minecraft.util.crash.CrashException;
 import net.minecraft.CrashReport;
 import org.apache.logging.log4j.Logger;
+import org.jspecify.annotations.Nullable;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.Display;
 import org.polyfrost.compose.minecraft.render.gl.GlHost;
@@ -51,10 +52,10 @@ import java.util.concurrent.FutureTask;
 @Mixin(value = Minecraft.class, priority = -9000)
 public abstract class Mixin_CatchCrashes {
     @Shadow @Final private static Logger LOGGER;
-    @Shadow public static byte[] MEMORY_RESERVED_FOR_CRASH;
+    @Shadow public static byte @Nullable [] MEMORY_RESERVED_FOR_CRASH;
     @Shadow volatile boolean running;
     @Shadow private boolean crashed;
-    @Shadow private CrashReport crashReport;
+    @Shadow private @Nullable CrashReport crashReport;
     // only written: setting the shadowed field is how this changes Minecraft's own state
     @SuppressWarnings("UnusedVariable")
     @Shadow private long f3CTime;
@@ -64,8 +65,8 @@ public abstract class Mixin_CatchCrashes {
     @Shadow private TextureManager textureManager;
     @Shadow private LanguageManager languageManager;
     @Shadow public Font font;
-    @Shadow private RenderTarget renderTarget;
-    @Shadow public Screen screen;
+    @Shadow private @Nullable RenderTarget renderTarget;
+    @Shadow public @Nullable Screen screen;
     @Shadow public int width;
     @Shadow public int height;
     // only written: setting the shadowed field is how this changes Minecraft's own state
@@ -77,14 +78,14 @@ public abstract class Mixin_CatchCrashes {
     @Shadow protected abstract void init();
     @Shadow protected abstract void runGame();
     @Shadow public abstract void shutdown();
-    @Shadow public abstract void setScreen(Screen screen);
+    @Shadow public abstract void setScreen(@Nullable Screen screen);
     @Shadow public abstract CrashReport populateCrashReport(CrashReport report);
     @Shadow public abstract void gameCrashed(CrashReport report);
     @Shadow public abstract void reloadResources();
     @Shadow public abstract void updateDisplay();
     @Shadow protected abstract void logGlError(String message);
-    @Shadow public abstract ClientPacketListener getConnection();
-    @Shadow public abstract void setWorld(ClientLevel world);
+    @Shadow public abstract @Nullable ClientPacketListener getConnection();
+    @Shadow public abstract void setWorld(@Nullable ClientLevel world);
 
     @Unique private boolean crashpatch$letDie = false;
     @Unique private int crashpatch$clientCrashCount = 0;
@@ -199,7 +200,9 @@ public abstract class Mixin_CatchCrashes {
             if (buffer.building) {
                 buffer.end();
             }
-            renderTarget.unbindWrite();
+            if (renderTarget != null) {
+                renderTarget.unbindWrite();
+            }
             GlStateManager.matrixMode(5888);
 
             boolean leaveWorld = crashpatch$clientCrashCount >= CrashPatchConfig.INSTANCE.getLeaveLimit() || crashpatch$serverCrashCount >= CrashPatchConfig.INSTANCE.getLeaveLimit();
@@ -258,7 +261,7 @@ public abstract class Mixin_CatchCrashes {
             font = new Font(options, new ResourceLocation("textures/font/ascii.png"), textureManager, false);
             resourceManager.addListener(font);
             running = true;
-            crashpatch$runGuiLoop(new CrashUI(report, CrashUI.GuiType.INIT));
+            crashpatch$runGuiLoop(new CrashUI(report, CrashUI.GuiType.INIT), renderTarget);
         } catch (Throwable t) {
             if (!crashpatch$letDie) {
                 LOGGER.error("An uncaught exception occurred while displaying the init error screen, making normal report instead", t);
@@ -271,7 +274,7 @@ public abstract class Mixin_CatchCrashes {
     // identity check: the loop runs until something replaces this exact screen
     @SuppressWarnings("ReferenceEquality")
     @Unique
-    private void crashpatch$runGuiLoop(CrashUI crashUI) throws Throwable {
+    private void crashpatch$runGuiLoop(CrashUI crashUI, RenderTarget renderTarget) throws Throwable {
         Screen crashScreen = crashUI.create();
         setScreen(crashScreen);
         while (running && screen == crashScreen) {

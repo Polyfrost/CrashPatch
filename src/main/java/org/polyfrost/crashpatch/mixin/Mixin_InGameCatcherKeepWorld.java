@@ -7,6 +7,7 @@ import fudge.notenoughcrashes.mixinhandlers.InGameCatcher;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 //? if 1.21.1
@@ -22,7 +23,7 @@ public class Mixin_InGameCatcherKeepWorld {
     private static long crashpatch$keptAliveAt = 0L;
 
     @Unique
-    private static Boolean crashpatch$latchedDecision = null;
+    private static @Nullable Boolean crashpatch$latchedDecision = null;
 
     //? if 1.21.1 {
     /*@WrapMethod(method = "cleanupBeforeMinecraft")

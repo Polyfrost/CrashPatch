@@ -10,6 +10,7 @@ import net.minecraft.client.Minecraft;
 //? if >= 26.2
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.screens.Screen;
+import org.jspecify.annotations.Nullable;
 import org.polyfrost.crashpatch.client.gui.CrashUI;
 import org.polyfrost.oneconfig.api.ui.v1.platform.OneConfigComposeScreen;
 import org.spongepowered.asm.mixin.Mixin;
@@ -48,7 +49,7 @@ public class Mixin_CrashPatchInitUI {
     // identity check: only the CrashUI instance currently shown may replace the init crash screen
     @SuppressWarnings("ReferenceEquality")
     @WrapMethod(method = "setScreen")
-    private void crashpatch$setScreenDontResetCrashScreen(Screen screen, Operation<Void> original) {
+    private void crashpatch$setScreenDontResetCrashScreen(@Nullable Screen screen, Operation<Void> original) {
         if (!EntryPointCatcher.crashedDuringStartup() || (screen instanceof OneConfigComposeScreen && screen == CrashUI.Companion.getCurrentInstance())) {
             original.call(screen);
         }

@@ -28,7 +28,7 @@ public class Mixin_IdentifySuspiciousMod implements CrashReportHook {
     @Final
     private Throwable exception;
     @Unique
-    private String crashpatch$suspectedMod;
+    private String crashpatch$suspectedMod = "Unknown";
 
     @Inject(
             method = "<init>",
@@ -36,7 +36,9 @@ public class Mixin_IdentifySuspiciousMod implements CrashReportHook {
     )
     private void crashpatch$afterPopulateEnvironment(CallbackInfo ci) {
         ModMetadata suspiciousMod = ModIdentifier.INSTANCE.identifyFromStacktrace((CrashReport) (Object) this, this.exception);
-        crashpatch$suspectedMod = (suspiciousMod == null ? "Unknown" : suspiciousMod.getName());
+        if (suspiciousMod != null) {
+            crashpatch$suspectedMod = suspiciousMod.getName();
+        }
         HotwireCompat.noteReport((CrashReport) (Object) this);
     }
 

@@ -4,6 +4,7 @@ package org.polyfrost.crashpatch.mixin;
 import fudge.notenoughcrashes.mixinhandlers.InGameCatcher;
 import net.minecraft.CrashReport;
 import net.minecraft.client.gui.screens.Screen;
+import org.jspecify.annotations.Nullable;
 import org.polyfrost.crashpatch.CrashPatchConstants;
 import org.polyfrost.crashpatch.client.gui.CrashUI;
 import org.spongepowered.asm.mixin.Mixin;
@@ -14,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 @Mixin(value = InGameCatcher.class)
 public class Mixin_InGameCatcherForceCrashPatchUI {
     @Unique
-    private static CrashReport crashpatch$crashReport;
+    private static @Nullable CrashReport crashpatch$crashReport;
 
     // NEC 4.5.0 moved the body into a private overload that also takes the crashing world
     //~ if >= 26.3 '"displayCrashScreen"' -> '"displayCrashScreen(Lnet/minecraft/CrashReport;IZLjava/nio/file/Path;)V"'
@@ -32,6 +33,7 @@ public class Mixin_InGameCatcherForceCrashPatchUI {
     //? }
     private static Screen crashpatch$useCrashPatchGui(Screen par1) {
         CrashPatchConstants.recoveredFromCrash = true;
+        if (crashpatch$crashReport == null) return par1;
         return new CrashUI(crashpatch$crashReport, CrashUI.GuiType.NORMAL).create();
     }
 }
