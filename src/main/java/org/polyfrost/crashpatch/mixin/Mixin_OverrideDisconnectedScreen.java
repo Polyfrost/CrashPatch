@@ -1,7 +1,5 @@
 package org.polyfrost.crashpatch.mixin;
 
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.client.Minecraft;
 //? if >= 26.2
 import net.minecraft.client.gui.Gui;
@@ -9,6 +7,9 @@ import net.minecraft.client.gui.screens.Screen;
 import org.jspecify.annotations.Nullable;
 import org.polyfrost.crashpatch.client.utils.DisconnectedScreenHook;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 //? if < 26.2 {
 /*@Mixin(Minecraft.class)
@@ -16,10 +17,10 @@ import org.spongepowered.asm.mixin.Mixin;
 @Mixin(Gui.class)
 //? }
 public class Mixin_OverrideDisconnectedScreen {
-    @WrapMethod(method = "setScreen")
-    private void crashpatch$onGUIDisplay(@Nullable Screen screen, Operation<Void> original) {
-        if (!DisconnectedScreenHook.onScreenDisplayed(screen)) {
-            original.call(screen);
+    @Inject(method = "setScreen", at = @At("HEAD"), cancellable = true)
+    private void crashpatch$onGUIDisplay(@Nullable Screen screen, CallbackInfo ci) {
+        if (DisconnectedScreenHook.onScreenDisplayed(screen)) {
+            ci.cancel();
         }
     }
 }
