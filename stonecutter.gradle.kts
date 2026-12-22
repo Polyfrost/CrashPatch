@@ -9,7 +9,6 @@ polyfrost {
     replacements {
         classTweakerNamed()
     }
-    format { ratchetFrom = "origin/main" }
 }
 
 stonecutter parameters {
