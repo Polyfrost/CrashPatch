@@ -10,6 +10,7 @@ deps.hotwire = "0.9.6.3-beta+mc1.21.1-1.21.11"
 
 publish.modrinth = "nZ3E8WQz"
 publish.curseforge = "1147718"
+publish.github = "Polyfrost/CrashPatch"
 
 ["1.21.1"]
 deps.nec = "4.4.9+1.21.1"
