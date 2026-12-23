@@ -11,7 +11,7 @@
         "issues": "https://github.com/Polyfrost/${mod_name}/issues",
         "sources": "https://github.com/Polyfrost/${mod_name}"
     },
-    "license": "GPL-3.0-or-later",
+    "license": "LicenseRef-GPL-3.0-with-Minecraft-Linking-Exception",
     "environment": "*",
     "entrypoints": {
         "client": [
