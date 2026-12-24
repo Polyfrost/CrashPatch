@@ -33,7 +33,7 @@ public abstract class Mixin_OrderSuspectedMods {
         throw new AssertionError();
     }
 
-    @Inject(method = "identifyFromStacktrace", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "identifyFromStacktrace", at = @At("RETURN"), cancellable = true)
     private static void crashpatch$keepStackOrder(Throwable thrown, CallbackInfoReturnable<Set<CommonModMetadata>> cir) {
         ModsByLocation modMap = NecPlatform.instance().getModsAtLocationsInDisk();
         Set<CommonModMetadata> suspects = new LinkedHashSet<>();
@@ -42,6 +42,7 @@ public abstract class Mixin_OrderSuspectedMods {
             if (mixin != null) suspects.addAll(identifyFromMixin(mixin));
             suspects.addAll(identifyFromClass(frame.getClassName(), modMap));
         }
+        suspects.addAll(cir.getReturnValue());
         cir.setReturnValue(suspects);
     }
 }

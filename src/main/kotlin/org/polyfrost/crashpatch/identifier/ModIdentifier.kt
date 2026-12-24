@@ -24,9 +24,9 @@ object ModIdentifier {
         if (identifying.get()) return null
         identifying.set(true)
         return try {
-            LogScanner.modFromMixinError(e) ?: synchronized(this) {
+            synchronized(this) {
                 //? if > 1.8.9 {
-                NECModIdentifier.getSuspectedModsOf(crashReport)?.map { mod ->
+                LogScanner.modFromMixinError(e) ?: NECModIdentifier.getSuspectedModsOf(crashReport)?.map { mod ->
                     ModMetadata(
                         mod.id(),
                         mod.name()
@@ -34,7 +34,7 @@ object ModIdentifier {
                 }?.let(::culpritOf)
                 //?} else
                 //identifyFromClasses(e)
-            }
+            } ?: LogScanner.modFromMixinError(e)
         } catch (t: Throwable) {
             LOGGER.warn("Failed to identify suspected mod from crash report", t)
             LogScanner.modFromMixinError(e)
@@ -48,7 +48,7 @@ object ModIdentifier {
     private val WRAPPERS = setOf("notenoughcrashes", "hotwire", CrashPatchConstants.ID)
 
     // On the stack of most crashes without causing them
-    private val BYSTANDERS = WRAPPERS + setOf("minecraft", "java", "fabricloader", "mixinextras")
+    private val BYSTANDERS = WRAPPERS + setOf("minecraft", "java", "fabricloader", "fabric-language-kotlin", "mixinextras")
 
     /** The distinct frames of [thrown], root cause first. Kotlin's own frames are left out: they only relay a caller's mistake. */
     @JvmStatic

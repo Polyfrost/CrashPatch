@@ -61,13 +61,18 @@ class SuspectOrderTest {
     }
 
     @Test
-    fun `a cause cycle ends and suppressed exceptions are not suspects`() {
+    fun `a cause cycle ends`() {
         val inner = thrownFrom(nec)
         val outer = thrownFrom(minecraft, cause = inner)
         inner.cause = outer
-        outer.addSuppressed(thrownFrom(crashPatch))
 
         Assertions.assertEquals(listOf(nec, minecraft), ModIdentifier.framesOf(outer).toList())
+    }
+
+    @Test
+    fun `a mod only in a suppressed exception stays a suspect, after the main stack`() {
+        val thrown = thrownFrom(minecraft, cause = thrownFrom(nec)).apply { addSuppressed(thrownFrom(crashPatch)) }
+        Assertions.assertEquals(listOf("notenoughcrashes", "minecraft", "crashpatch"), suspects(thrown))
     }
 
     @Test
