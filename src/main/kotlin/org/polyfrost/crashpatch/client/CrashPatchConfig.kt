@@ -71,7 +71,7 @@ object CrashPatchConfig : Config("crashpatch.json", "/assets/crashpatch/crashpat
         text = "Discord"
     )
     fun supportDiscord() {
-        DesktopHelper.browse(URI.create("https://polyfrost.org/discord"))
+        DesktopHelper.browse(URI.create("https://discord.gg/polyfrost"))
     }
 
     enum class UploadMethod(val text: String) {
