@@ -89,12 +89,9 @@ class SuspectOrderTest {
     }
 
     @Test
-    fun `the mod a mixin error names comes before bystanders only`() {
-        val named = ModMetadata("voxy", "Voxy")
-        val loader = ModMetadata("fabricloader", "Fabric Loader")
-
-        Assertions.assertEquals("voxy", ModIdentifier.culpritOf(listOf(loader), named)?.id)
-        Assertions.assertEquals("sodium", ModIdentifier.culpritOf(listOf(loader, ModMetadata("sodium", "Sodium")), named)?.id)
+    fun `the mod a mixin error names comes before the stack`() {
+        val thrown = thrownFrom(nec, cause = RuntimeException("Critical injection failure in voxy.mixins.json from mod voxy"))
+        Assertions.assertEquals("voxy", ModIdentifier.identifyFromStacktrace(CrashReport("Test", thrown), thrown)?.id)
     }
 
     @Test

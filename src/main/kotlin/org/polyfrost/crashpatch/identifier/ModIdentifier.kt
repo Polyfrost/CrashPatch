@@ -24,17 +24,17 @@ object ModIdentifier {
         if (identifying.get()) return null
         identifying.set(true)
         return try {
-            synchronized(this) {
+            LogScanner.modFromMixinError(e) ?: synchronized(this) {
                 //? if > 1.8.9 {
                 NECModIdentifier.getSuspectedModsOf(crashReport)?.map { mod ->
                     ModMetadata(
                         mod.id(),
                         mod.name()
                     )
-                }?.let { culpritOf(it, LogScanner.modFromMixinError(e)) }
+                }?.let(::culpritOf)
                 //?} else
                 //identifyFromClasses(e)
-            } ?: LogScanner.modFromMixinError(e)
+            }
         } catch (t: Throwable) {
             LOGGER.warn("Failed to identify suspected mod from crash report", t)
             LogScanner.modFromMixinError(e)
@@ -58,14 +58,11 @@ object ModIdentifier {
         return causes.asReversed().flatMap { it.stackTrace.asList() }.filterNot { it.className.startsWith("kotlin.") }.toSet()
     }
 
-    /**
-     * Picks from suspects in stack order. A wrapper is only blamed when its own code comes first, and [named], the mod a
-     * mixin error names, comes before bystanders.
-     */
-    internal fun culpritOf(suspects: List<ModMetadata>, named: ModMetadata? = null): ModMetadata? {
+    /** Picks from suspects in stack order. A wrapper is only blamed when its own code comes first. */
+    internal fun culpritOf(suspects: List<ModMetadata>): ModMetadata? {
         val first = suspects.firstOrNull()
         if (first?.id in WRAPPERS) return first
-        return suspects.firstOrNull { it.id !in BYSTANDERS } ?: named ?: first
+        return suspects.firstOrNull { it.id !in BYSTANDERS } ?: first
     }
     //?}
 
