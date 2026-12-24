@@ -31,7 +31,7 @@ object ModIdentifier {
                         mod.id(),
                         mod.name()
                     )
-                }?.let(::culpritOf)
+                }?.let { culpritOf(it, LogScanner.modFromMixinError(e)) }
                 //?} else
                 //identifyFromClasses(e)
             } ?: LogScanner.modFromMixinError(e)
@@ -54,18 +54,18 @@ object ModIdentifier {
     @JvmStatic
     fun framesOf(thrown: Throwable): Set<StackTraceElement> {
         val seen = Collections.newSetFromMap(IdentityHashMap<Throwable, Boolean>())
-        fun rootFirst(top: Throwable): List<Throwable> {
-            val chain = generateSequence(top) { it.cause }.takeWhile(seen::add).toList()
-            return chain.asReversed() + chain.flatMap { it.suppressedExceptions }.flatMap(::rootFirst)
-        }
-        return rootFirst(thrown).flatMap { it.stackTrace.asList() }.filterNot { it.className.startsWith("kotlin.") }.toSet()
+        val causes = generateSequence(thrown) { it.cause }.takeWhile(seen::add).toList()
+        return causes.asReversed().flatMap { it.stackTrace.asList() }.filterNot { it.className.startsWith("kotlin.") }.toSet()
     }
 
-    /** Picks from suspects in stack order. A wrapper is only blamed when its own code comes first. */
-    internal fun culpritOf(suspects: List<ModMetadata>): ModMetadata? {
+    /**
+     * Picks from suspects in stack order. A wrapper is only blamed when its own code comes first, and [named], the mod a
+     * mixin error names, comes before bystanders.
+     */
+    internal fun culpritOf(suspects: List<ModMetadata>, named: ModMetadata? = null): ModMetadata? {
         val first = suspects.firstOrNull()
         if (first?.id in WRAPPERS) return first
-        return suspects.firstOrNull { it.id !in BYSTANDERS } ?: first
+        return suspects.firstOrNull { it.id !in BYSTANDERS } ?: named ?: first
     }
     //?}
 

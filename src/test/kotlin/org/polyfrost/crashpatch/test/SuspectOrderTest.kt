@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Assertions
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
 import org.polyfrost.crashpatch.CrashPatchConstants
+import org.polyfrost.crashpatch.client.crashes.LogScanner
 import org.polyfrost.crashpatch.identifier.ModIdentifier
 import org.polyfrost.crashpatch.identifier.ModMetadata
 import java.util.Objects
@@ -60,13 +61,13 @@ class SuspectOrderTest {
     }
 
     @Test
-    fun `a cause cycle ends and suppressed exceptions come last`() {
+    fun `a cause cycle ends and suppressed exceptions are not suspects`() {
         val inner = thrownFrom(nec)
         val outer = thrownFrom(minecraft, cause = inner)
         inner.cause = outer
         outer.addSuppressed(thrownFrom(crashPatch))
 
-        Assertions.assertEquals(listOf(nec, minecraft, crashPatch), ModIdentifier.framesOf(outer).toList())
+        Assertions.assertEquals(listOf(nec, minecraft), ModIdentifier.framesOf(outer).toList())
     }
 
     @Test
@@ -85,6 +86,28 @@ class SuspectOrderTest {
     fun `Hotwire is only the culprit when its own code threw`() {
         Assertions.assertEquals("minecraft", culprit("minecraft", "hotwire", "crashpatch"))
         Assertions.assertEquals("hotwire", culprit("hotwire", "minecraft", "sodium"))
+    }
+
+    @Test
+    fun `the mod a mixin error names comes before bystanders only`() {
+        val named = ModMetadata("voxy", "Voxy")
+        val loader = ModMetadata("fabricloader", "Fabric Loader")
+
+        Assertions.assertEquals("voxy", ModIdentifier.culpritOf(listOf(loader), named)?.id)
+        Assertions.assertEquals("sodium", ModIdentifier.culpritOf(listOf(loader, ModMetadata("sodium", "Sodium")), named)?.id)
+    }
+
+    @Test
+    fun `an older logged error does not replace CrashPatch as the culprit`() {
+        val errors = LogScanner.suppressedErrors as MutableList<LogScanner.SuppressedError>
+        val older = LogScanner.SuppressedError(ModMetadata("voxy", "Voxy"), emptyList())
+        errors.add(0, older)
+        try {
+            Assertions.assertEquals("Voxy", LogScanner.refineSuspect("Minecraft"))
+            Assertions.assertEquals(CrashPatchConstants.NAME, LogScanner.refineSuspect(CrashPatchConstants.NAME))
+        } finally {
+            errors.remove(older)
+        }
     }
 
     private fun suspects(thrown: Throwable): List<String> =

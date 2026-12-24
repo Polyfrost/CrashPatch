@@ -22,7 +22,7 @@ object LogScanner {
 
     private val SWALLOWED_PACKET = Regex("""Failed to handle packet .*disconnecting""")
 
-    private val UNHELPFUL_SUSPECTS = setOf("unknown", "minecraft", "not enough crashes", "crashpatch")
+    private val UNHELPFUL_SUSPECTS = setOf("unknown", "minecraft")
 
     private const val MAX_ERRORS = 5
     private const val MAX_CAUSES = 8
