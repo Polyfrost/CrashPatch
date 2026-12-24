@@ -30,7 +30,7 @@ object LogScanner {
 
     data class SuppressedError(val mod: ModMetadata?, val lines: List<String>)
 
-    val suppressedErrors: List<SuppressedError> = CopyOnWriteArrayList()
+    internal val suppressedErrors: MutableList<SuppressedError> = CopyOnWriteArrayList()
 
     private val installed = AtomicBoolean()
 
@@ -102,7 +102,7 @@ object LogScanner {
 
     private fun modName(id: String): String = try {
         FabricLoader.getInstance().getModContainer(id).map { it.metadata.name }.orElse(id)
-    } catch (t: Throwable) {
+    } catch (ignored: Throwable) {
         id
     }
 
@@ -113,7 +113,7 @@ object LogScanner {
 
             try {
                 val error = inspect(event.message.formattedMessage, event.thrown) ?: return
-                (suppressedErrors as MutableList) += error
+                suppressedErrors += error
             } catch (t: Throwable) {
                 LOGGER.warn("Failed to inspect a log event", t)
             }

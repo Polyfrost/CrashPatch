@@ -17,7 +17,6 @@ import org.apache.logging.log4j.LogManager
 import org.polyfrost.crashpatch.CrashPatchConstants
 import org.polyfrost.crashpatch.client.crashes.LogScanner
 import org.polyfrost.crashpatch.client.gui.CrashUI
-import org.polyfrost.crashpatch.hooks.CrashReportHook
 import org.polyfrost.oneconfig.api.platform.v1.Platform
 import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
 import org.polyfrost.oneconfig.utils.v1.dsl.mc
@@ -100,7 +99,7 @@ object HotwireCompat {
                 CrashUI(
                     text,
                     file?.toFile(),
-                    LogScanner.refineSuspect((report as CrashReportHook).suspectedMod),
+                    LogScanner.refineSuspect(report.suspectedMod),
                     CrashUI.GuiType.NORMAL,
                     report.exception,
                     names,

@@ -11,7 +11,7 @@
         "issues": "https://github.com/Polyfrost/${mod_name}/issues",
         "sources": "https://github.com/Polyfrost/${mod_name}"
     },
-    "license": "GPL-3.0-or-later",
+    "license": "LicenseRef-GPL-3.0-with-Minecraft-Linking-Exception",
     "environment": "*",
     "entrypoints": {
         "client": [
@@ -23,13 +23,13 @@
     "mixins": [
         "mixins.${mod_id}.json"
     ],
+    "accessWidener": "${mod_id}.ct",
     "depends": {
         "minecraft": "${minecraft_version_range}",
         "fabricloader": ">=${loader_version}",
         "fabric-language-kotlin": "*",
-        "notenoughcrashes": ">=${nec_version}",
         "oneconfigv1": ">=${oneconfig_version}",
-        "polycompose": ">=1.0.0"
+        "polycompose": ">=${polycompose_version}"
     },
     "custom": {
         "modmenu": {

@@ -1,7 +1,7 @@
 package org.polyfrost.crashpatch.mixin;
 
-//? if > 1.8.9 {
-import fudge.notenoughcrashes.NotEnoughCrashes;
+//? if > 1.8.9 && < 26.1 {
+/*import fudge.notenoughcrashes.NotEnoughCrashes;
 import fudge.notenoughcrashes.stacktrace.CrashUtils;
 import net.minecraft.CrashReport;
 import net.minecraft.ReportedException;
@@ -9,8 +9,8 @@ import net.minecraft.client.Minecraft;
 //? if >=1.21.11 {
 import net.minecraft.util.Util;
 //? } else {
-/*import net.minecraft.Util;
-*///? }
+/^import net.minecraft.Util;
+^///? }
 import org.apache.logging.log4j.LogManager;
 import org.polyfrost.crashpatch.CrashPatchConstants;
 import org.spongepowered.asm.mixin.Mixin;
@@ -25,9 +25,9 @@ public class Mixin_RelayWorkerThreadCrash {
     @Inject(method = "onThreadException", at = @At("HEAD"), cancellable = true)
     private static void crashpatch$relayWorkerCrash(Thread thread, Throwable thrown, CallbackInfo ci) {
         Throwable cause = thrown instanceof CompletionException ? thrown.getCause() : thrown;
-        if (!(cause instanceof ReportedException)) return;
+        if (!(cause instanceof ReportedException reported)) return;
 
-        CrashReport report = ((ReportedException) cause).getReport();
+        CrashReport report = reported.getReport();
         report.addCategory("ThreadInfo").setDetail("Name", thread.getName());
         LogManager.getLogger(CrashPatchConstants.NAME).error("Caught exception in thread {}", thread, cause);
 
@@ -41,4 +41,4 @@ public class Mixin_RelayWorkerThreadCrash {
         CrashUtils.outputReport(report, true);
     }
 }
-//?}
+*///?}

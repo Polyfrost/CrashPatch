@@ -17,10 +17,10 @@ public class Mixin_PreInitializeCrashPatch {
     //?} else {
     /*@Inject(
             method = "init",
-            at = @At(value = "NEW", target = "(Lnet/minecraft/client/resource/manager/ResourceManager;)Lnet/minecraft/client/render/texture/TextureManager;")
+            at = @At(value = "NEW", target = "(Lnet/minecraft/client/resource/manager/ResourceManager;)Lnet/minecraft/client/renderer/texture/TextureManager;")
     )
     *///?}
-    private void preInitialize(CallbackInfo ci) {
+    private void crashpatch$preInitialize(CallbackInfo ci) {
         CrashPatchClient.preInitialize();
     }
 }

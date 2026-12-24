@@ -14,15 +14,15 @@ import java.util.Objects;
 public class Mixin_ModLoaders_Debug {
 
     @Inject(method = "fabricEntrypoints", at = @At("HEAD"), remap = false)
-    private static void debugEntrypointCrashes(File runDir, Object gameInstance, CallbackInfo ci) {
+    private static void crashpatch$debugEntrypointCrashes(File runDir, Object gameInstance, CallbackInfo ci) {
         if (Objects.equals(System.getProperty("polyfrost.crashpatch.init_crash"), "true")) {
             throw new RuntimeException("Crash requested by CrashPatch");
         }
     }
 
     @Inject(method = "quiltEntrypoints", at = @At("HEAD"), remap = false)
-    private static void debugEntrypointCrashesQuilt(File runDir, Object gameInstance, CallbackInfo ci) {
-        debugEntrypointCrashes(runDir, gameInstance, ci);
+    private static void crashpatch$debugEntrypointCrashesQuilt(File runDir, Object gameInstance, CallbackInfo ci) {
+        crashpatch$debugEntrypointCrashes(runDir, gameInstance, ci);
     }
 }
 //?}

@@ -2,12 +2,15 @@ package org.polyfrost.crashpatch.client
 
 import gs.mclo.api.Log
 import gs.mclo.api.MclogsClient
+import org.apache.logging.log4j.LogManager
 import org.polyfrost.crashpatch.CrashPatchConstants
 import org.polyfrost.oneconfig.utils.v1.NetworkUtils
 import java.nio.charset.StandardCharsets
 import java.util.concurrent.CompletionException
 
 object LogUploader {
+    private val LOGGER = LogManager.getLogger(CrashPatchConstants.NAME)
+
     private val mcLogsClient by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
         MclogsClient("CrashPatch", CrashPatchConstants.VERSION, "1.8.9")
     }
@@ -45,7 +48,7 @@ object LogUploader {
         return try {
             mcLogsClient.uploadLog(log).join().url
         } catch (e: CompletionException) {
-            e.cause?.printStackTrace() ?: e.printStackTrace()
+            LOGGER.error("Failed to upload the log to mclo.gs", e.cause ?: e)
             null
         }
     }

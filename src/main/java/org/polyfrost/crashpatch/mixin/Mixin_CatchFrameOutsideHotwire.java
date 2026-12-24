@@ -13,7 +13,8 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(value = Minecraft.class, priority = 2000)
 public class Mixin_CatchFrameOutsideHotwire {
-    @SuppressWarnings("checkstyle:IllegalCatch")
+    // identity check: addSuppressed throws when a throwable would suppress itself
+    @SuppressWarnings("ReferenceEquality")
     @WrapOperation(method = "run", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;runTick(Z)V"))
     private void crashpatch$recoverTick(Minecraft game, boolean advance, Operation<Void> original) {
         try {

@@ -5,6 +5,7 @@ import fudge.notenoughcrashes.mixinhandlers.InGameCatcher;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,11 +15,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = InGameCatcher.class, remap = false)
 public class Mixin_InGameCatcherKeepWorld {
 
-    @Unique private static final long CRASH_WINDOW_MS = 10_000L;
+    @Unique
+    private static final long CRASH_WINDOW_MS = 10_000L;
 
-    @Unique private static long crashpatch$keptAliveAt = 0L;
+    @Unique
+    private static long crashpatch$keptAliveAt = 0L;
 
-    @Unique private static Boolean crashpatch$latchedDecision = null;
+    @Unique
+    private static @Nullable Boolean crashpatch$latchedDecision = null;
 
     @Inject(method = "cleanupBeforeMinecraft", at = @At("HEAD"), cancellable = true)
     private static void crashpatch$keepWorldOnCleanup(CallbackInfo ci) {
