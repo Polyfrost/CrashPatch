@@ -6,6 +6,8 @@ import org.polyfrost.crashpatch.CrashPatchConstants
 import org.polyfrost.crashpatch.client.crashes.LogScanner
 //? if > 1.8.9 {
 import fudge.notenoughcrashes.stacktrace.ModIdentifier as NECModIdentifier
+import java.util.Collections
+import java.util.IdentityHashMap
 //?} else {
 /*import net.fabricmc.loader.api.FabricLoader
 import net.fabricmc.loader.api.metadata.ModOrigin
@@ -22,17 +24,17 @@ object ModIdentifier {
         if (identifying.get()) return null
         identifying.set(true)
         return try {
-            synchronized(this) {
+            LogScanner.modFromMixinError(e) ?: synchronized(this) {
                 //? if > 1.8.9 {
                 NECModIdentifier.getSuspectedModsOf(crashReport)?.map { mod ->
                     ModMetadata(
                         mod.id(),
                         mod.name()
                     )
-                }?.firstOrNull()
+                }?.let(::culpritOf)
                 //?} else
                 //identifyFromClasses(e)
-            } ?: LogScanner.modFromMixinError(e)
+            }
         } catch (t: Throwable) {
             LOGGER.warn("Failed to identify suspected mod from crash report", t)
             LogScanner.modFromMixinError(e)
@@ -40,6 +42,29 @@ object ModIdentifier {
             identifying.set(false)
         }
     }
+
+    //? if > 1.8.9 {
+    // These wrap the game loop, so they are on the stack of every crash inside it
+    private val WRAPPERS = setOf("notenoughcrashes", "hotwire", "hotwire-core", "hotwire-game", CrashPatchConstants.ID)
+
+    // On the stack of most crashes without causing them
+    private val BYSTANDERS = WRAPPERS + setOf("minecraft", "java", "fabricloader", "fabric-language-kotlin", "mixinextras")
+
+    /** The distinct frames of [thrown], root cause first. Kotlin's own frames are left out: they only relay a caller's mistake. */
+    @JvmStatic
+    fun framesOf(thrown: Throwable): Set<StackTraceElement> {
+        val seen = Collections.newSetFromMap(IdentityHashMap<Throwable, Boolean>())
+        val causes = generateSequence(thrown) { it.cause }.takeWhile(seen::add).toList()
+        return causes.asReversed().flatMap { it.stackTrace.asList() }.filterNot { it.className.startsWith("kotlin.") }.toSet()
+    }
+
+    /** Picks from suspects in stack order. A wrapper is only blamed when its own code comes first. */
+    internal fun culpritOf(suspects: List<ModMetadata>): ModMetadata? {
+        val first = suspects.firstOrNull()
+        if (first?.id in WRAPPERS) return first
+        return suspects.firstOrNull { it.id !in BYSTANDERS } ?: first
+    }
+    //?}
 
     //? if = 1.8.9 {
     /*private fun identifyFromClasses(e: Throwable?): ModMetadata? {

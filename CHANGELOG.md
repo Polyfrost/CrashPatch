@@ -1,3 +1,7 @@
+## Unreleased changes
+- Fixed suspected mods being listed in a random order, which could blame CrashPatch for another mod's crash
+- When a mixin fails, the mod it belongs to is now the suspected mod
+
 ## 2.3.3
 - Fixed crash solutions showing `%gameroot%` and `%profileroot%` instead of the actual paths
 - Fixed the crash limits note in the config showing `polyui.warning` as its title

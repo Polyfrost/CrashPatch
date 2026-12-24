@@ -18,11 +18,14 @@ object LogScanner {
 
     private val MIXIN_FAILURE = Regex("""Mixin (?:apply|prepare) for mod (\S+) failed""")
 
-    private val MIXIN_OWNER = Regex("""from mod ([a-zA-Z0-9_\-]+)""")
+    private val MIXIN_OWNER = Regex("""\.json5?\S* from mod ([a-zA-Z0-9_\-]+)""")
 
     private val SWALLOWED_PACKET = Regex("""Failed to handle packet .*disconnecting""")
 
-    private val UNHELPFUL_SUSPECTS = setOf("unknown", "minecraft", "not enough crashes", "crashpatch")
+    //? if > 1.8.9 {
+    private val UNHELPFUL_SUSPECTS = setOf("unknown", "minecraft")
+    //?} else
+    //private val UNHELPFUL_SUSPECTS = setOf("unknown", "minecraft", "crashpatch")
 
     private const val MAX_ERRORS = 5
     private const val MAX_CAUSES = 8
