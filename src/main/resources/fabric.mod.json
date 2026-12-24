@@ -30,5 +30,12 @@
         "notenoughcrashes": ">=${nec_version}",
         "oneconfigv1": ">=${oneconfig_version}",
         "polycompose": ">=1.0.0"
+    },
+    "custom": {
+        "modmenu": {
+            "links": {
+                "modmenu.discord": "https://discord.gg/polyfrost"
+            }
+        }
     }
 }
