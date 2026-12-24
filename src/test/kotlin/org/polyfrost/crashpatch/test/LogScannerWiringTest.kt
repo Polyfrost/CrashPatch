@@ -13,6 +13,8 @@ import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
 import org.polyfrost.crashpatch.client.crashes.LogScanner
 import org.polyfrost.crashpatch.identifier.ModIdentifier
+//? if = 1.8.9
+//import org.polyfrost.crashpatch.identifier.ModMetadata
 import java.util.concurrent.atomic.AtomicBoolean
 
 class LogScannerWiringTest {
@@ -67,6 +69,28 @@ class LogScannerWiringTest {
             ModIdentifier.identifyFromStacktrace(CrashReport("Unexpected error", thrown), thrown)?.id,
         )
     }
+
+    @Test
+    fun `the mod a mixin error names comes before the loader that threw it`() {
+        val thrown = RuntimeException(
+            "Mixin transformation of net.minecraft.client.Minecraft failed",
+            RuntimeException("Mixin [voxy.mixins.json:MixinMinecraft from mod voxy] from phase [DEFAULT] FAILED during APPLY"),
+        )
+        thrown.stackTrace = arrayOf(StackTraceElement("net.fabricmc.loader.impl.launch.knot.KnotClassDelegate", "getPostMixinClassByteArray", null, 1))
+
+        Assertions.assertEquals("voxy", ModIdentifier.identifyFromStacktrace(CrashReport("Unexpected error", thrown), thrown)?.id)
+        Assertions.assertNull(LogScanner.modFromMixinError(RuntimeException("Invalid registration of custom function: a from mod null")))
+    }
+
+    //? if = 1.8.9 {
+    /*@Test
+    fun `an earlier logged mixin failure replaces CrashPatch as the suspect`() {
+        withNoRecordedErrors { errors ->
+            errors += LogScanner.SuppressedError(ModMetadata("voxy", "Voxy"), emptyList())
+            Assertions.assertEquals("Voxy", LogScanner.refineSuspect("CrashPatch"))
+        }
+    }
+    *///?}
 
     @Test
     fun `our section does not steal the head stacktrace`() {

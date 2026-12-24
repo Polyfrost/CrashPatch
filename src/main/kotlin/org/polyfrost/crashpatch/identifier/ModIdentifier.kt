@@ -24,9 +24,9 @@ object ModIdentifier {
         if (identifying.get()) return null
         identifying.set(true)
         return try {
-            synchronized(this) {
+            LogScanner.modFromMixinError(e) ?: synchronized(this) {
                 //? if > 1.8.9 {
-                LogScanner.modFromMixinError(e) ?: NECModIdentifier.getSuspectedModsOf(crashReport)?.map { mod ->
+                NECModIdentifier.getSuspectedModsOf(crashReport)?.map { mod ->
                     ModMetadata(
                         mod.id(),
                         mod.name()
@@ -34,7 +34,7 @@ object ModIdentifier {
                 }?.let(::culpritOf)
                 //?} else
                 //identifyFromClasses(e)
-            } ?: LogScanner.modFromMixinError(e)
+            }
         } catch (t: Throwable) {
             LOGGER.warn("Failed to identify suspected mod from crash report", t)
             LogScanner.modFromMixinError(e)
