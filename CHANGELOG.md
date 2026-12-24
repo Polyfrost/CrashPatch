@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Listed Minecraft 26.4.1 as supported on Modrinth and CurseForge
 - Updated to OneConfig 1.12.1
 - Raised the minimum PolyCompose version to 3.2.2
+- Clarified the names and descriptions of the crash limit and log upload settings
 
 ## [2.3.3] - 2026-12-15
 
