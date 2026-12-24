@@ -21,6 +21,7 @@ class MixinPlugin : IMixinConfigPlugin {
         result.add("Mixin_InGameCatcherResetMatrices")
         result.add("Mixin_KeepReportWhenSystemDetailsFail")
         result.add("Mixin_LogCrashWhenScreenSkipped")
+        result.add("Mixin_OrderSuspectedMods")
         //? if <26.1 {
         /*result.add("Mixin_RelayWorkerThreadCrash")
         *///? }
