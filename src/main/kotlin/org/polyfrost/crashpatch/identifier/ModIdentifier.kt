@@ -29,7 +29,7 @@ object ModIdentifier {
                         mod.id(),
                         mod.name()
                     )
-                }?.firstOrNull()
+                }?.let { culpritOf(it, e) }
                 //?} else
                 //identifyFromClasses(e)
             } ?: LogScanner.modFromMixinError(e)
@@ -40,6 +40,23 @@ object ModIdentifier {
             identifying.set(false)
         }
     }
+
+    //? if > 1.8.9 {
+    // On the stack of most crashes without causing them
+    private val BYSTANDERS = setOf("minecraft", "java", "fabricloader", "mixinextras", "notenoughcrashes", CrashPatchConstants.ID)
+
+    /** Picks from suspects in stack order. CrashPatch wraps every frame, so it is only blamed when its own code threw. */
+    internal fun culpritOf(suspects: List<ModMetadata>, thrown: Throwable?): ModMetadata? {
+        val own = suspects.firstOrNull { it.id == CrashPatchConstants.ID }
+        if (own != null && thrownByCrashPatch(thrown)) return own
+        return suspects.firstOrNull { it.id !in BYSTANDERS } ?: suspects.firstOrNull()
+    }
+
+    private fun thrownByCrashPatch(thrown: Throwable?): Boolean {
+        val top = thrown?.stackTrace?.firstOrNull() ?: return false
+        return top.className.startsWith("org.polyfrost.crashpatch.") || "crashpatch$" in top.methodName
+    }
+    //?}
 
     //? if = 1.8.9 {
     /*private fun identifyFromClasses(e: Throwable?): ModMetadata? {
