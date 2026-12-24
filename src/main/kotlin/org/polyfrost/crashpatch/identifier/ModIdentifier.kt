@@ -6,6 +6,8 @@ import org.polyfrost.crashpatch.CrashPatchConstants
 import org.polyfrost.crashpatch.client.crashes.LogScanner
 //? if > 1.8.9 {
 import fudge.notenoughcrashes.stacktrace.ModIdentifier as NECModIdentifier
+import java.util.Collections
+import java.util.IdentityHashMap
 //?} else {
 /*import net.fabricmc.loader.api.FabricLoader
 import net.fabricmc.loader.api.metadata.ModOrigin
@@ -29,7 +31,7 @@ object ModIdentifier {
                         mod.id(),
                         mod.name()
                     )
-                }?.let { culpritOf(it, e) }
+                }?.let(::culpritOf)
                 //?} else
                 //identifyFromClasses(e)
             } ?: LogScanner.modFromMixinError(e)
@@ -45,16 +47,22 @@ object ModIdentifier {
     // On the stack of most crashes without causing them
     private val BYSTANDERS = setOf("minecraft", "java", "fabricloader", "mixinextras", "notenoughcrashes", CrashPatchConstants.ID)
 
-    /** Picks from suspects in stack order. CrashPatch wraps every frame, so it is only blamed when its own code threw. */
-    internal fun culpritOf(suspects: List<ModMetadata>, thrown: Throwable?): ModMetadata? {
-        val own = suspects.firstOrNull { it.id == CrashPatchConstants.ID }
-        if (own != null && thrownByCrashPatch(thrown)) return own
-        return suspects.firstOrNull { it.id !in BYSTANDERS } ?: suspects.firstOrNull()
+    /** The distinct frames of [thrown], root cause first. Kotlin's own frames are left out: they only relay a caller's mistake. */
+    @JvmStatic
+    fun framesOf(thrown: Throwable): Set<StackTraceElement> {
+        val seen = Collections.newSetFromMap(IdentityHashMap<Throwable, Boolean>())
+        fun rootFirst(top: Throwable): List<Throwable> {
+            val chain = generateSequence(top) { it.cause }.takeWhile(seen::add).toList()
+            return chain.asReversed() + chain.flatMap { it.suppressedExceptions }.flatMap(::rootFirst)
+        }
+        return rootFirst(thrown).flatMap { it.stackTrace.asList() }.filterNot { it.className.startsWith("kotlin.") }.toSet()
     }
 
-    private fun thrownByCrashPatch(thrown: Throwable?): Boolean {
-        val top = thrown?.stackTrace?.firstOrNull() ?: return false
-        return top.className.startsWith("org.polyfrost.crashpatch.") || "crashpatch$" in top.methodName
+    /** Picks from suspects in stack order. CrashPatch wraps every frame, so it is only blamed when its own code comes first. */
+    internal fun culpritOf(suspects: List<ModMetadata>): ModMetadata? {
+        val first = suspects.firstOrNull()
+        if (first?.id == CrashPatchConstants.ID) return first
+        return suspects.firstOrNull { it.id !in BYSTANDERS } ?: first
     }
     //?}
 
