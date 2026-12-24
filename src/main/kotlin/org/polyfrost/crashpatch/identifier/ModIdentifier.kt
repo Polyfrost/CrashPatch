@@ -44,8 +44,11 @@ object ModIdentifier {
     }
 
     //? if > 1.8.9 {
+    // These wrap the game loop, so they are on the stack of every crash inside it
+    private val WRAPPERS = setOf("notenoughcrashes", "hotwire", CrashPatchConstants.ID)
+
     // On the stack of most crashes without causing them
-    private val BYSTANDERS = setOf("minecraft", "java", "fabricloader", "mixinextras", "notenoughcrashes", CrashPatchConstants.ID)
+    private val BYSTANDERS = WRAPPERS + setOf("minecraft", "java", "fabricloader", "mixinextras")
 
     /** The distinct frames of [thrown], root cause first. Kotlin's own frames are left out: they only relay a caller's mistake. */
     @JvmStatic
@@ -58,10 +61,10 @@ object ModIdentifier {
         return rootFirst(thrown).flatMap { it.stackTrace.asList() }.filterNot { it.className.startsWith("kotlin.") }.toSet()
     }
 
-    /** Picks from suspects in stack order. CrashPatch wraps every frame, so it is only blamed when its own code comes first. */
+    /** Picks from suspects in stack order. A wrapper is only blamed when its own code comes first. */
     internal fun culpritOf(suspects: List<ModMetadata>): ModMetadata? {
         val first = suspects.firstOrNull()
-        if (first?.id == CrashPatchConstants.ID) return first
+        if (first?.id in WRAPPERS) return first
         return suspects.firstOrNull { it.id !in BYSTANDERS } ?: first
     }
     //?}

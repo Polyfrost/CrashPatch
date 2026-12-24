@@ -73,11 +73,18 @@ class SuspectOrderTest {
     fun `the closest mod is the culprit`() {
         Assertions.assertEquals("voxy", culprit("voxy", "sodium", "minecraft", "crashpatch"))
         Assertions.assertEquals("voxy", culprit("minecraft", "fabricloader", "crashpatch", "voxy"))
+        Assertions.assertEquals("voxy", culprit("minecraft", "hotwire", "voxy"))
     }
 
     @Test
     fun `vanilla is the culprit when only bystanders are on the stack`() {
         Assertions.assertEquals("minecraft", culprit("minecraft", "crashpatch", "notenoughcrashes"))
+    }
+
+    @Test
+    fun `Hotwire is only the culprit when its own code threw`() {
+        Assertions.assertEquals("minecraft", culprit("minecraft", "hotwire", "crashpatch"))
+        Assertions.assertEquals("hotwire", culprit("hotwire", "minecraft", "sodium"))
     }
 
     private fun suspects(thrown: Throwable): List<String> =
