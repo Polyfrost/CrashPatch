@@ -45,7 +45,7 @@ object ModIdentifier {
 
     //? if > 1.8.9 {
     // These wrap the game loop, so they are on the stack of every crash inside it
-    private val WRAPPERS = setOf("notenoughcrashes", "hotwire", CrashPatchConstants.ID)
+    private val WRAPPERS = setOf("notenoughcrashes", "hotwire", "hotwire-core", "hotwire-game", CrashPatchConstants.ID)
 
     // On the stack of most crashes without causing them
     private val BYSTANDERS = WRAPPERS + setOf("minecraft", "java", "fabricloader", "fabric-language-kotlin", "mixinextras")

@@ -89,8 +89,8 @@ class SuspectOrderTest {
 
     @Test
     fun `Hotwire is only the culprit when its own code threw`() {
-        Assertions.assertEquals("minecraft", culprit("minecraft", "hotwire", "crashpatch"))
-        Assertions.assertEquals("hotwire", culprit("hotwire", "minecraft", "sodium"))
+        Assertions.assertEquals("minecraft", culprit("minecraft", "hotwire-game", "hotwire-core", "crashpatch"))
+        Assertions.assertEquals("hotwire-core", culprit("hotwire-core", "minecraft", "sodium"))
     }
 
     @Test
