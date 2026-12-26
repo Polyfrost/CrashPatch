@@ -34,5 +34,23 @@
 
   "crashpatch.discord.prompt": "If the solution above doesn't help, join",
   "crashpatch.link.discord.skyclient": "https://inv.wtf/skyclient",
-  "crashpatch.link.discord.polyfrost": "https://discord.gg/polyfrost"
+  "crashpatch.link.discord.polyfrost": "https://discord.gg/polyfrost",
+  "crashpatch.config.in-game-crash-patch": "Catch crashes during gameplay",
+  "crashpatch.config.in-game-crash-patch.description": "Catch crashes whilst in-game, and prevent the game from closing",
+  "crashpatch.config.init-crash-patch": "Patch crashes during launch",
+  "crashpatch.config.init-crash-patch.description": "Catch crashes during initialization, & display a message.",
+  "crashpatch.config.disconnect-crash-patch": "Display disconnection causes",
+  "crashpatch.config.disconnect-crash-patch.description": "Display a message when a reason is found for a disconnect.",
+  "crashpatch.config.warning": "Warning",
+  "crashpatch.config.warning.description": "It's recommended to leave the world after a few crashes, and outright quit the game if there are more; this is to avoid severe instability",
+  "crashpatch.config.leave-limit": "Crashes Before Leaving World",
+  "crashpatch.config.leave-limit.description": "After this many crashes, CrashPatch takes you out of the world.",
+  "crashpatch.config.crash-limit": "Crashes Before Closing Game",
+  "crashpatch.config.crash-limit.description": "After this many crashes, CrashPatch closes the game.",
+  "crashpatch.config.crash-log-upload-method": "Crash Log Site",
+  "crashpatch.config.crash-log-upload-method.description": "The website your crash log is uploaded to.",
+  "crashpatch.config.support-discord": "Polyfrost support",
+  "crashpatch.config.category.patches": "Patches",
+  "crashpatch.config.category.limits": "Limits",
+  "crashpatch.config.category.logs": "Logs"
 }
