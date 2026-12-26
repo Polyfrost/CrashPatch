@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Fixed the disconnect screen sometimes showing without its reason, and without CrashPatch's solutions for it
 - Hid the crash recovery switches and limits on 1.21.1 and newer, where they did nothing. Not Enough Crashes has its own settings for them
 
 ## [2.3.3] - 2026-12-15
