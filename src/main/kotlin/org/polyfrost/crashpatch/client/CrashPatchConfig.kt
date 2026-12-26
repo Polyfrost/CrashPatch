@@ -3,15 +3,19 @@ package org.polyfrost.crashpatch.client
 import org.polyfrost.oneconfig.api.config.v1.Config
 import org.polyfrost.oneconfig.api.config.v1.annotations.Button
 import org.polyfrost.oneconfig.api.config.v1.annotations.Dropdown
-import org.polyfrost.oneconfig.api.config.v1.annotations.Info
-import org.polyfrost.oneconfig.api.config.v1.annotations.Slider
+//? if 1.8.9
+//import org.polyfrost.oneconfig.api.config.v1.annotations.Info
+//? if 1.8.9
+//import org.polyfrost.oneconfig.api.config.v1.annotations.Slider
 import org.polyfrost.oneconfig.api.config.v1.annotations.Switch
 import org.polyfrost.oneconfig.api.platform.v1.DesktopHelper
 import java.net.URI
 
 object CrashPatchConfig : Config("crashpatch.json", "/assets/crashpatch/crashpatch_dark.svg", "CrashPatch", Category.QOL) {
 
-    @Switch(
+    // on newer versions NotEnoughCrashes catches the crashes and has its own settings for this
+    //? if 1.8.9 {
+    /*@Switch(
         title = "Catch crashes during gameplay",
         description = "Catch crashes whilst in-game, and prevent the game from closing",
         subcategory = "Patches"
@@ -24,6 +28,7 @@ object CrashPatchConfig : Config("crashpatch.json", "/assets/crashpatch/crashpat
         subcategory = "Patches"
     )
     var initCrashPatch = true
+    *///?}
 
     @Switch(
         title = "Display disconnection causes",
@@ -32,7 +37,8 @@ object CrashPatchConfig : Config("crashpatch.json", "/assets/crashpatch/crashpat
     )
     var disconnectCrashPatch = true
 
-    @Info(
+    //? if 1.8.9 {
+    /*@Info(
         title = "Warning",
         description = "It's recommended to leave the world after a few crashes, and outright quit the game if there are more; this is to avoid severe instability",
         subcategory = "Limits"
@@ -58,6 +64,7 @@ object CrashPatchConfig : Config("crashpatch.json", "/assets/crashpatch/crashpat
         subcategory = "Limits"
     )
     var crashLimit = 5
+    *///?}
 
     @Dropdown(
         title = "Crash Log Site",
