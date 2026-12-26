@@ -1,0 +1,20 @@
+{
+  "crashpatch.config.in-game-crash-patch": "ゲーム中のクラッシュを捕捉する",
+  "crashpatch.config.in-game-crash-patch.description": "ゲーム中に発生したクラッシュを捕捉し、ゲームが終了するのを防ぎます",
+  "crashpatch.config.init-crash-patch": "起動時のクラッシュに対処する",
+  "crashpatch.config.init-crash-patch.description": "初期化中に発生したクラッシュを捕捉し、メッセージを表示します。",
+  "crashpatch.config.disconnect-crash-patch": "切断の原因を表示する",
+  "crashpatch.config.disconnect-crash-patch.description": "切断の原因が見つかったときにメッセージを表示します。",
+  "crashpatch.config.warning": "警告",
+  "crashpatch.config.warning.description": "クラッシュが数回起きたらワールドから退出し、さらに続くようならゲーム自体を終了することをおすすめします。深刻な不安定化を避けるためです。",
+  "crashpatch.config.leave-limit": "ワールドから退出するまでのクラッシュ回数",
+  "crashpatch.config.leave-limit.description": "この回数だけクラッシュすると、CrashPatchがワールドから退出させます。",
+  "crashpatch.config.crash-limit": "ゲームを終了するまでのクラッシュ回数",
+  "crashpatch.config.crash-limit.description": "この回数だけクラッシュすると、CrashPatchがゲームを終了します。",
+  "crashpatch.config.crash-log-upload-method": "クラッシュログのアップロード先",
+  "crashpatch.config.crash-log-upload-method.description": "クラッシュログのアップロード先となるウェブサイトです。",
+  "crashpatch.config.support-discord": "Polyfrostのサポート",
+  "crashpatch.config.category.patches": "パッチ",
+  "crashpatch.config.category.limits": "上限",
+  "crashpatch.config.category.logs": "ログ"
+}
