@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fixed the game freezing while the crash screen uploads a log
+- Fixed the game sometimes freezing on 1.8.9 when repeated crashes in singleplayer make CrashPatch leave the world
 - Fixed the disconnect screen sometimes showing without its reason, and without CrashPatch's solutions for it
 - Hid the crash recovery switches and limits on 1.21.1 and newer, where they did nothing. Not Enough Crashes has its own settings for them
 

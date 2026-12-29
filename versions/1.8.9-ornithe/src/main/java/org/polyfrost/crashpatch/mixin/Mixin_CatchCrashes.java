@@ -213,10 +213,15 @@ public abstract class Mixin_CatchCrashes {
             }
 
             if (leaveWorld || freeingMemory) {
-                if (getConnection() != null) {
-                    getConnection().getConnection().disconnect(new LiteralText("[CrashPatch] Client crashed"));
+                ClientPacketListener listener = getConnection();
+                try {
+                    setWorld(null);
+                } finally {
+                    // disconnecting first can stop the integrated server before it runs the task that setWorld waits for
+                    if (listener != null) {
+                        listener.getConnection().disconnect(new LiteralText("[CrashPatch] Client crashed"));
+                    }
                 }
-                setWorld(null);
 
                 if (gameRenderer.hasShader()) {
                     gameRenderer.closeShader();
