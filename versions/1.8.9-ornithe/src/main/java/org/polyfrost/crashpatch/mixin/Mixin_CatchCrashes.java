@@ -23,6 +23,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.text.LiteralText;
 import net.minecraft.util.crash.CrashException;
 import net.minecraft.CrashReport;
+import net.minecraft.Util;
 import org.apache.logging.log4j.Logger;
 import org.jspecify.annotations.Nullable;
 import org.lwjgl.input.Mouse;
@@ -277,9 +278,15 @@ public abstract class Mixin_CatchCrashes {
     private void crashpatch$runGuiLoop(CrashUI crashUI, RenderTarget renderTarget) throws Throwable {
         Screen crashScreen = crashUI.create();
         setScreen(crashScreen);
+        Queue<FutureTask<?>> scheduled = tasks;
         while (running && screen == crashScreen) {
             if (Display.isCreated() && Display.isCloseRequested()) {
                 System.exit(0);
+            }
+            synchronized (scheduled) {
+                while (!scheduled.isEmpty()) {
+                    Util.run(scheduled.poll(), LOGGER);
+                }
             }
             missTime = 10000;
             screen.handleInputs();

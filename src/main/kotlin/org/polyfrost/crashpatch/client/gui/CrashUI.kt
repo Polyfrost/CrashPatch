@@ -57,6 +57,7 @@ import org.polyfrost.design.ui.components.rememberStatusMessage
 import org.polyfrost.design.ui.theme.PolyTheme
 import org.polyfrost.design.ui.theme.legibleOn
 import org.polyfrost.oneconfig.api.platform.v1.DesktopHelper
+import org.polyfrost.oneconfig.api.platform.v1.Platform
 import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
 import org.polyfrost.oneconfig.api.ui.v1.OneConfigPrefs
 import org.polyfrost.oneconfig.api.ui.v1.platform.OneConfigComposeScreen
@@ -153,6 +154,7 @@ class CrashUI @JvmOverloads constructor(
         var selectedSolution by remember(crashScan) {
             mutableStateOf(crashScan?.solutions?.firstOrNull())
         }
+        var uploading by remember { mutableStateOf(false) }
         val status = rememberStatusMessage(durationMillis = 0L)
         val tabScroll = rememberScrollState()
 
@@ -228,24 +230,27 @@ class CrashUI @JvmOverloads constructor(
                                 ClipboardHelper.setString(activeSolution.solutions.joinToString("\n"))
                                 status.show(translate("crashpatch.status.copied"), StatusTone.Success)
                             })
-                            IconButton("upload", translate("crashpatch.upload"), onClick = {
+                            IconButton("upload", translate("crashpatch.upload"), enabled = !uploading, onClick = {
                                 val body = buildString {
                                     append(activeSolution.solutions.joinToString("\n"))
                                     append("\n\n")
                                     if (!activeSolution.isCrashReport) append(scanText)
                                 }
-                                val link = LogUploader.upload(body)
-                                if (link == null) {
-                                    status.show(translate("crashpatch.status.upload_failed"), StatusTone.Danger)
-                                } else {
-                                    ClipboardHelper.setString(link)
-                                    val opened = DesktopHelper.browse(URI.create(link))
-                                    if (opened) {
-                                        status.show(translate("crashpatch.status.uploaded"), StatusTone.Success)
+                                uploading = true
+                                LogUploader.upload(body).thenAcceptAsync({ link ->
+                                    uploading = false
+                                    if (link == null) {
+                                        status.show(translate("crashpatch.status.upload_failed"), StatusTone.Danger)
                                     } else {
-                                        status.show(translate("crashpatch.status.upload_copied"), StatusTone.Warning)
+                                        ClipboardHelper.setString(link)
+                                        val opened = DesktopHelper.browse(URI.create(link))
+                                        if (opened) {
+                                            status.show(translate("crashpatch.status.uploaded"), StatusTone.Success)
+                                        } else {
+                                            status.show(translate("crashpatch.status.upload_copied"), StatusTone.Warning)
+                                        }
                                     }
-                                }
+                                }, Platform.screen()::runOnUiThread)
                             })
                         },
                     )
