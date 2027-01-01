@@ -14,10 +14,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
@@ -64,6 +66,7 @@ import org.polyfrost.oneconfig.utils.v1.ClipboardHelper
 import java.io.File
 import java.net.URI
 import java.util.Locale
+import java.util.concurrent.CompletableFuture
 
 class CrashUI @JvmOverloads constructor(
     private val scanText: String,
@@ -153,8 +156,28 @@ class CrashUI @JvmOverloads constructor(
         var selectedSolution by remember(crashScan) {
             mutableStateOf(crashScan?.solutions?.firstOrNull())
         }
+        var upload by remember { mutableStateOf<CompletableFuture<String?>?>(null) }
         val status = rememberStatusMessage(durationMillis = 0L)
         val tabScroll = rememberScrollState()
+
+        LaunchedEffect(upload) {
+            val pending = upload ?: return@LaunchedEffect
+            // the startup crash screen on 1.8.9 only runs frames, not tasks scheduled on the main thread
+            while (!pending.isDone) withFrameNanos {}
+            val link = pending.join()
+            if (link == null) {
+                status.show(translate("crashpatch.status.upload_failed"), StatusTone.Danger)
+            } else {
+                ClipboardHelper.setString(link)
+                val opened = DesktopHelper.browse(URI.create(link))
+                if (opened) {
+                    status.show(translate("crashpatch.status.uploaded"), StatusTone.Success)
+                } else {
+                    status.show(translate("crashpatch.status.upload_copied"), StatusTone.Warning)
+                }
+            }
+            upload = null
+        }
 
         val current = PolyTheme.current
         val typography = PolyTheme.typography
@@ -228,24 +251,13 @@ class CrashUI @JvmOverloads constructor(
                                 ClipboardHelper.setString(activeSolution.solutions.joinToString("\n"))
                                 status.show(translate("crashpatch.status.copied"), StatusTone.Success)
                             })
-                            IconButton("upload", translate("crashpatch.upload"), onClick = {
+                            IconButton("upload", translate("crashpatch.upload"), enabled = upload == null, onClick = {
                                 val body = buildString {
                                     append(activeSolution.solutions.joinToString("\n"))
                                     append("\n\n")
                                     if (!activeSolution.isCrashReport) append(scanText)
                                 }
-                                val link = LogUploader.upload(body)
-                                if (link == null) {
-                                    status.show(translate("crashpatch.status.upload_failed"), StatusTone.Danger)
-                                } else {
-                                    ClipboardHelper.setString(link)
-                                    val opened = DesktopHelper.browse(URI.create(link))
-                                    if (opened) {
-                                        status.show(translate("crashpatch.status.uploaded"), StatusTone.Success)
-                                    } else {
-                                        status.show(translate("crashpatch.status.upload_copied"), StatusTone.Warning)
-                                    }
-                                }
+                                upload = LogUploader.upload(body)
                             })
                         },
                     )

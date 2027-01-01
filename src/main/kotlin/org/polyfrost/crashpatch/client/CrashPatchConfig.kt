@@ -3,15 +3,19 @@ package org.polyfrost.crashpatch.client
 import org.polyfrost.oneconfig.api.config.v1.Config
 import org.polyfrost.oneconfig.api.config.v1.annotations.Button
 import org.polyfrost.oneconfig.api.config.v1.annotations.Dropdown
-import org.polyfrost.oneconfig.api.config.v1.annotations.Info
-import org.polyfrost.oneconfig.api.config.v1.annotations.Slider
+//? if 1.8.9
+//import org.polyfrost.oneconfig.api.config.v1.annotations.Info
+//? if 1.8.9
+//import org.polyfrost.oneconfig.api.config.v1.annotations.Slider
 import org.polyfrost.oneconfig.api.config.v1.annotations.Switch
 import org.polyfrost.oneconfig.api.platform.v1.DesktopHelper
 import java.net.URI
 
 object CrashPatchConfig : Config("crashpatch.json", "/assets/crashpatch/crashpatch_dark.svg", "CrashPatch", Category.QOL) {
 
-    @Switch(
+    // on newer versions NotEnoughCrashes catches the crashes and has its own settings for this
+    //? if 1.8.9 {
+    /*@Switch(
         title = "crashpatch.config.in-game-crash-patch",
         description = "crashpatch.config.in-game-crash-patch.description",
         subcategory = "crashpatch.config.category.patches"
@@ -24,6 +28,7 @@ object CrashPatchConfig : Config("crashpatch.json", "/assets/crashpatch/crashpat
         subcategory = "crashpatch.config.category.patches"
     )
     var initCrashPatch = true
+    *///?}
 
     @Switch(
         title = "crashpatch.config.disconnect-crash-patch",
@@ -32,7 +37,8 @@ object CrashPatchConfig : Config("crashpatch.json", "/assets/crashpatch/crashpat
     )
     var disconnectCrashPatch = true
 
-    @Info(
+    //? if 1.8.9 {
+    /*@Info(
         title = "crashpatch.config.warning",
         description = "crashpatch.config.warning.description",
         subcategory = "crashpatch.config.category.limits"
@@ -58,6 +64,7 @@ object CrashPatchConfig : Config("crashpatch.json", "/assets/crashpatch/crashpat
         subcategory = "crashpatch.config.category.limits"
     )
     var crashLimit = 5
+    *///?}
 
     @Dropdown(
         title = "crashpatch.config.crash-log-upload-method",

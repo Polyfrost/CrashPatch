@@ -4,8 +4,10 @@ import gs.mclo.api.Log
 import gs.mclo.api.MclogsClient
 import org.apache.logging.log4j.LogManager
 import org.polyfrost.crashpatch.CrashPatchConstants
+import org.polyfrost.oneconfig.utils.v1.Multithreading
 import org.polyfrost.oneconfig.utils.v1.NetworkUtils
 import java.nio.charset.StandardCharsets
+import java.util.concurrent.CompletableFuture
 import java.util.concurrent.CompletionException
 
 object LogUploader {
@@ -18,12 +20,15 @@ object LogUploader {
     private val SESSION_ID = Regex("((Session ID is|--accessToken|Your new API key is) (\\S+))")
 
     @JvmStatic
-    fun upload(text: String): String? {
+    fun upload(text: String): CompletableFuture<String?> = CompletableFuture.supplyAsync({
         val sanitized = sanitize(text)
-        return when (CrashPatchConfig.crashLogUploadMethod) {
+        when (CrashPatchConfig.crashLogUploadMethod) {
             CrashPatchConfig.UploadMethod.HASTEBIN -> uploadToHastebin(sanitized)
             CrashPatchConfig.UploadMethod.MCLOGS -> uploadToMclogs(Log(sanitized))
         }
+    }, Multithreading.getExecutor()).exceptionally {
+        LOGGER.error("Failed to upload the log", it)
+        null
     }
 
     private fun sanitize(text: String): String {

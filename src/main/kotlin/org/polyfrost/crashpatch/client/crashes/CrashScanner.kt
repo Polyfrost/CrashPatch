@@ -29,6 +29,8 @@ object CrashScanner {
         ScanPlaceholder("gameroot") { CrashPatchConstants.gameDirectory.toAbsolutePath().toString().removeSuffix(File.separator) },
         ScanPlaceholder("profileroot") { CrashPatchConstants.gameDirectory.resolve("OneConfig").parent.toAbsolutePath().toString().removeSuffix(File.separator) },
     )
+
+    @Volatile
     private var data: CrashData? = null
 
     @JvmStatic
