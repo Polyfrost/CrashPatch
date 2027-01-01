@@ -16,65 +16,65 @@ object CrashPatchConfig : Config("crashpatch.json", "/assets/crashpatch/crashpat
     // on newer versions NotEnoughCrashes catches the crashes and has its own settings for this
     //? if 1.8.9 {
     /*@Switch(
-        title = "Catch crashes during gameplay",
-        description = "Catch crashes whilst in-game, and prevent the game from closing",
-        subcategory = "Patches"
+        title = "crashpatch.config.in-game-crash-patch",
+        description = "crashpatch.config.in-game-crash-patch.description",
+        subcategory = "crashpatch.config.category.patches"
     )
     var inGameCrashPatch = true
 
     @Switch(
-        title = "Patch crashes during launch",
-        description = "Catch crashes during initialization, & display a message.",
-        subcategory = "Patches"
+        title = "crashpatch.config.init-crash-patch",
+        description = "crashpatch.config.init-crash-patch.description",
+        subcategory = "crashpatch.config.category.patches"
     )
     var initCrashPatch = true
     *///?}
 
     @Switch(
-        title = "Display disconnection causes",
-        description = "Display a message when a reason is found for a disconnect.",
-        subcategory = "Patches"
+        title = "crashpatch.config.disconnect-crash-patch",
+        description = "crashpatch.config.disconnect-crash-patch.description",
+        subcategory = "crashpatch.config.category.patches"
     )
     var disconnectCrashPatch = true
 
     //? if 1.8.9 {
     /*@Info(
-        title = "Warning",
-        description = "It's recommended to leave the world after a few crashes, and outright quit the game if there are more; this is to avoid severe instability",
-        subcategory = "Limits"
+        title = "crashpatch.config.warning",
+        description = "crashpatch.config.warning.description",
+        subcategory = "crashpatch.config.category.limits"
     )
     var ignored: Boolean = false
 
     @Slider(
-        title = "Crashes Before Leaving World",
-        description = "After this many crashes, CrashPatch takes you out of the world.",
+        title = "crashpatch.config.leave-limit",
+        description = "crashpatch.config.leave-limit.description",
         min = 1f,
         max = 20f,
         step = 1F,
-        subcategory = "Limits"
+        subcategory = "crashpatch.config.category.limits"
     )
     var leaveLimit = 3
 
     @Slider(
-        title = "Crashes Before Closing Game",
-        description = "After this many crashes, CrashPatch closes the game.",
+        title = "crashpatch.config.crash-limit",
+        description = "crashpatch.config.crash-limit.description",
         min = 1f,
         max = 20f,
         step = 1F,
-        subcategory = "Limits"
+        subcategory = "crashpatch.config.category.limits"
     )
     var crashLimit = 5
     *///?}
 
     @Dropdown(
-        title = "Crash Log Site",
-        description = "The website your crash log is uploaded to.",
-        subcategory = "Logs"
+        title = "crashpatch.config.crash-log-upload-method",
+        description = "crashpatch.config.crash-log-upload-method.description",
+        subcategory = "crashpatch.config.category.logs"
     )
     var crashLogUploadMethod = UploadMethod.HASTEBIN
 
     @Button(
-        title = "Polyfrost support",
+        title = "crashpatch.config.support-discord",
         text = "Discord"
     )
     fun supportDiscord() {
