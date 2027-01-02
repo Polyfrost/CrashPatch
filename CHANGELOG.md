@@ -13,10 +13,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated to OneConfig 1.12.1
 - Raised the minimum PolyCompose version to 3.2.2
 - Clarified the names and descriptions of the crash limit and log upload settings
+- The crash limits are grayed out while Catch crashes during gameplay is off on 1.8.9
 
 ### Fixed
 
 - Fixed the game freezing while the crash screen uploads a log
+- Fixed the leave-world crash limit still applying on 1.8.9 while Catch crashes during gameplay is off
 - Fixed the game sometimes freezing on 1.8.9 when repeated crashes in singleplayer make CrashPatch leave the world
 - Fixed the disconnect screen sometimes showing without its reason, and without CrashPatch's solutions for it
 - Hid the crash recovery switches and limits on 1.21.1 and newer, where they did nothing. Not Enough Crashes has its own settings for them

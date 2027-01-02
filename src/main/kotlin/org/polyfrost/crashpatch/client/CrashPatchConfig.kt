@@ -64,6 +64,11 @@ object CrashPatchConfig : Config("crashpatch.json", "/assets/crashpatch/crashpat
         subcategory = "Limits"
     )
     var crashLimit = 5
+
+    init {
+        addDependency("leaveLimit", "inGameCrashPatch")
+        addDependency("crashLimit", "inGameCrashPatch")
+    }
     *///?}
 
     @Dropdown(
