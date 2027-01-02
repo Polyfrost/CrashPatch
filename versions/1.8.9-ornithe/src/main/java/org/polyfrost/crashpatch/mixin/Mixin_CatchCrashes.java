@@ -205,7 +205,7 @@ public abstract class Mixin_CatchCrashes {
             }
             GlStateManager.matrixMode(5888);
 
-            boolean leaveWorld = crashpatch$clientCrashCount >= CrashPatchConfig.INSTANCE.getLeaveLimit() || crashpatch$serverCrashCount >= CrashPatchConfig.INSTANCE.getLeaveLimit();
+            boolean leaveWorld = CrashPatchConfig.INSTANCE.getInGameCrashPatch() && (crashpatch$clientCrashCount >= CrashPatchConfig.INSTANCE.getLeaveLimit() || crashpatch$serverCrashCount >= CrashPatchConfig.INSTANCE.getLeaveLimit());
             if (leaveWorld && !freeingMemory) {
                 LOGGER.error("Crash limit reached, exiting world");
                 CrashUI.Companion.setLeaveWorldCrash(true);
