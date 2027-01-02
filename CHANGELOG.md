@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated to OneConfig 1.12.1
 - Raised the minimum PolyCompose version to 3.2.2
 - Clarified the names and descriptions of the crash limit and log upload settings
+- The crash limits are grayed out while Catch crashes during gameplay is off on 1.8.9
 
 ### Fixed
 
